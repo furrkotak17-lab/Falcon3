@@ -236,7 +236,21 @@ nav {
     transition: none;
   }
 }
+#finalSurprise {
+  margin-top: 20px;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 30px;
+  background: #e9507f;
+  color: white;
+  font-size: 17px;
+}
 
+.final {
+  background: #ffebf4;
+  color: #b0104f;
+  font: 1.5rem "Dancing Script", cursive;
+}
 </style>
 </head>
 
@@ -269,11 +283,20 @@ nav {
       <button id="no">No</button>
     </div>
 
-    <p id="yay" hidden>
-      Yeeeeyyy! I love you so much 🥹🫶🏻
-    </p>
+    <div id="yay" hidden>
+  Yeeyyy! I love you so much 🥹🫶🏻
+
+  <button id="finalSurprise">
+    Time to see my final surprise 💝
+  </button>
+</div>
 
   </section>
+  <!-- PAGE 6 -->
+<section class="page final">
+  <h1>One last surprise for you ❤️</h1>
+  <p>Your surprise goes here 🥹💕</p>
+</section>
 
   <div class="heart-burst" id="heartBurst"></div>
 
@@ -611,7 +634,12 @@ yes.addEventListener("click", e => {
 // ===================================
 // INITIAL PAGE
 // ===================================
+// FINAL SURPRISE BUTTON
 
+document.getElementById("finalSurprise").addEventListener("click", e => {
+  e.stopPropagation();
+  show(5);
+});
 show(0);
 
 </script>
