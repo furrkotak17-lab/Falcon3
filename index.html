@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
 <title>Our Little Story ❤️</title>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap">
@@ -22,6 +23,7 @@
 }
 
 html, body {
+  width: 100%;
   height: 100%;
   overflow: hidden;
 }
@@ -38,9 +40,11 @@ body {
 .book {
   flex: 1;
   width: 100%;
+  height: 100%;
   position: relative;
   perspective: 1600px;
-  touch-action: none;
+  touch-action: pan-y;
+  overflow: hidden;
 }
 
 .page {
@@ -106,10 +110,13 @@ body {
   color: white;
   background: #e9507f;
   padding: 10px 30px;
+  border: none;
+  border-radius: 30px;
 }
 
 .ask {
   background: #ffecf3 url("page5.jpg") top center / cover no-repeat;
+  padding: 0;
 }
 
 .choices {
@@ -138,7 +145,7 @@ body {
   width: 220px;
   height: 64px;
   padding: 0;
-  transition: all .3s ease;
+  transition: width .3s, height .3s, font-size .3s, border-radius .3s;
 }
 
 .choices #no {
@@ -155,7 +162,7 @@ body {
 
 #yay {
   position: absolute;
-  z-index: 3;
+  z-index: 20;
   top: 47%;
   left: 24px;
   right: 24px;
@@ -224,7 +231,7 @@ nav {
     </div>
 
     <p id="yay" hidden>
-      Yayyy! I love you so much 🥹❤️
+      Yayyy! I love you so much 🥹🫶🏻
     </p>
 
   </section>
@@ -238,6 +245,11 @@ nav {
 </nav>
 
 <script>
+
+// ===================================
+// PAGE TURNING
+// ===================================
+
 const pages = [...document.querySelectorAll(".page")];
 const book = document.getElementById("book");
 const video = document.querySelector("video");
@@ -249,7 +261,6 @@ let current = 0;
 let startX = 0;
 let dragging = null;
 
-// VIDEO CONTROL
 function playVideo() {
   if (pages[current].contains(video)) {
     video.muted = false;
@@ -265,7 +276,6 @@ function playVideo() {
   }
 }
 
-// PAGE TURNING
 function show(n) {
   current = Math.max(0, Math.min(n, pages.length - 1));
 
@@ -286,7 +296,11 @@ function show(n) {
 back.onclick = () => show(current - 1);
 next.onclick = () => show(current + 1);
 
-// SWIPE PAGE TURNING
+
+// ===================================
+// SWIPE ANIMATION
+// ===================================
+
 book.addEventListener("pointerdown", e => {
   startX = e.clientX;
   book.setPointerCapture(e.pointerId);
@@ -340,149 +354,11 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") show(current - 1);
 });
 
-// YES AND NO BUTTONS
-const yes = document.getElementById("yes");
-const no = document.getElementById("no");
 
-let taps = 0;
-
-[yes, no].forEach(button => {
-  ["pointerdown", "pointerup"].forEach(event => {
-    button.addEventListener(event, e => e.stopPropagation());
-  });
-});
-
-// SHOW FINAL LOVE MESSAGE
-function celebrate() {
-  document.querySelector(".choices").style.display = "none";
-  document.getElementById("yay").hidden = false;
-}
-
-// NO BUTTON RUNS AWAY
-function runAway(e) {
-  e.preventDefault();
-
-  taps++;
-
-  const messages = [
-    "heinn🥺",
-    "schmee💔",
-    "babu sochle😡",
-    "pit dungi ab😡",
-    "tu merse pyar hi nhi krta😭"
-  ];
-
-  no.textContent = messages[Math.min(taps - 1, messages.length - 1)];
-
-  
-const yes = document.getElementById("yes");
-const no = document.getElementById("no");
-
-let taps = 0;
-
-const messages = [
-  "heinn🥺",
-  "schmee💔",
-  "babu sochle😡",
-  "pit dungi ab😡",
-  "tu merse pyar hi nhi krta😭"
-];
-
-function celebrate() {
-  document.querySelector(".choices").style.display = "none";
-  document.getElementById("yay").hidden = false;
-}
-
-no.addEventListener("pointerdown", e => {
-  e.preventDefault();
-  e.stopPropagation();
-
-  taps++;
-
-  const page = no.closest(".page");
-  const W = page.clientWidth;
-  const H = page.clientHeight;
-
-  no.textContent = messages[Math.min(taps - 1, 4)];
-
-  // YES grows from the FIRST touch
-  const progress = Math.min(taps / 5, 1);
-
-  const yesWidth = 220 + (W - 220) * progress;
-  const yesHeight = 64 + (H - 64) * progress;
-
-  yes.style.width = yesWidth + "px";
-  yes.style.height = yesHeight + "px";
-  yes.style.fontSize = (1.2 + progress * 1.8) + "rem";
-
-  if (taps >= 5) {
-    // Full screen YES
-    yes.style.position = "absolute";
-    yes.style.left = "0";
-    yes.style.top = "0";
-    yes.style.transform = "none";
-    yes.style.width = "100%";
-    yes.style.height = "100%";
-    yes.style.borderRadius = "0";
-    yes.style.zIndex = "5";
-
-    // NO can now overlap YES
-    no.style.position = "absolute";
-    no.style.transform = "none";
-    no.style.zIndex = "10";
-
-    no.style.left = Math.random() * Math.max(0, W - no.offsetWidth) + "px";
-    no.style.top = Math.random() * Math.max(0, H - no.offsetHeight) + "px";
-
-    return;
-  }
-
-  // Keep NO outside YES for first four touches
-  const noWidth = no.offsetWidth;
-  const noHeight = no.offsetHeight;
-
-  const yesLeft = (W - yesWidth) / 2;
-  const yesTop = (H - yesHeight) / 2;
-
-  let found = false;
-  let x, y;
-
-  for (let i = 0; i < 200; i++) {
-    x = Math.random() * Math.max(0, W - noWidth);
-    y = Math.random() * Math.max(0, H - noHeight);
-
-    const overlap =
-      x < yesLeft + yesWidth &&
-      x + noWidth > yesLeft &&
-      y < yesTop + yesHeight &&
-      y + noHeight > yesTop;
-
-    if (!overlap) {
-      found = true;
-      break;
-    }
-  }
-
-  if (found) {
-    no.style.transform = "none";
-    no.style.left = x + "px";
-    no.style.top = y + "px";
-  }
-});
-
-// After fifth touch, NO automatically presses YES
-no.addEventListener("click", e => {
-  if (taps >= 5) {
-    e.preventDefault();
-    e.stopPropagation();
-    celebrate();
-  }
-});
-
-yes.addEventListener("click", celebrate);
-
-
+// ===================================
 // PAKKA BUTTON
+// ===================================
+
 const pakka = document.getElementById("pakka");
 const chalo = document.querySelector(".chalo");
 const ask = document.querySelector(".ask");
@@ -504,7 +380,151 @@ pakka.addEventListener("click", () => {
   }, 600);
 });
 
+
+// ===================================
+// VALENTINE YES / NO GAME
+// ===================================
+
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+
+let taps = 0;
+let finished = false;
+
+const messages = [
+  "heinn🥺",
+  "schmee💔",
+  "babu sochle😡",
+  "pit dungi ab😡",
+  "tu merse pyar hi nhi krta😭"
+];
+
+function celebrate() {
+  if (finished) return;
+
+  finished = true;
+
+  document.querySelector(".choices").style.display = "none";
+  document.getElementById("yay").hidden = false;
+}
+
+
+// ===================================
+// NO BUTTON RUNS AWAY
+// ===================================
+
+no.addEventListener("pointerdown", e => {
+
+  e.preventDefault();
+  e.stopPropagation();
+
+  // After five touches, touching NO triggers YES
+  if (taps >= 5) {
+    celebrate();
+    return;
+  }
+
+  taps++;
+
+  const page = no.closest(".page");
+  const W = page.clientWidth;
+  const H = page.clientHeight;
+
+  no.textContent = messages[taps - 1];
+
+  // YES grows progressively from first touch
+  const progress = taps / 5;
+
+  const yesWidth = 220 + (W - 220) * progress;
+  const yesHeight = 64 + (H - 64) * progress;
+
+  yes.style.width = yesWidth + "px";
+  yes.style.height = yesHeight + "px";
+  yes.style.top = "50%";
+  yes.style.fontSize = (1.2 + progress * 1.8) + "rem";
+
+  // FIFTH TOUCH: YES COVERS THE WHOLE SCREEN
+  if (taps === 5) {
+
+    yes.style.position = "absolute";
+    yes.style.left = "0";
+    yes.style.top = "0";
+    yes.style.transform = "none";
+    yes.style.width = "100%";
+    yes.style.height = "100%";
+    yes.style.borderRadius = "0";
+    yes.style.zIndex = "5";
+
+    // NO can now overlap YES
+    no.style.position = "absolute";
+    no.style.transform = "none";
+    no.style.zIndex = "10";
+
+    no.style.left =
+      Math.random() * Math.max(0, W - no.offsetWidth) + "px";
+
+    no.style.top =
+      Math.random() * Math.max(0, H - no.offsetHeight) + "px";
+
+    return;
+  }
+
+  // FIRST FOUR TOUCHES:
+  // NO MUST NEVER OVERLAP YES
+
+  const noWidth = no.offsetWidth;
+  const noHeight = no.offsetHeight;
+
+  const yesLeft = (W - yesWidth) / 2;
+  const yesTop = (H - yesHeight) / 2;
+
+  let x, y;
+  let found = false;
+
+  for (let i = 0; i < 500; i++) {
+
+    x = Math.random() * Math.max(0, W - noWidth);
+    y = Math.random() * Math.max(0, H - noHeight);
+
+    const overlap =
+      x < yesLeft + yesWidth &&
+      x + noWidth > yesLeft &&
+      y < yesTop + yesHeight &&
+      y + noHeight > yesTop;
+
+    if (!overlap) {
+      found = true;
+      break;
+    }
+  }
+
+  if (found) {
+    no.style.transform = "none";
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+  }
+
+});
+
+
+// ===================================
+// YES BUTTON CLICK
+// ===================================
+
+yes.addEventListener("pointerdown", e => {
+  e.stopPropagation();
+});
+
+yes.addEventListener("click", e => {
+  e.stopPropagation();
+  celebrate();
+});
+
+
+// ===================================
 // INITIAL PAGE
+// ===================================
+
 show(0);
 
 </script>
