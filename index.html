@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -193,13 +194,8 @@ nav {
   display: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .page {
-    transition: none;
-  }
-}
-  
-/* Valentine's celebration */
+/* VALENTINE HEART BURST */
+
 .heart-burst {
   position: absolute;
   inset: 0;
@@ -232,6 +228,12 @@ nav {
       scale(1.5)
       rotate(360deg);
     opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    transition: none;
   }
 }
 
@@ -268,11 +270,13 @@ nav {
     </div>
 
     <p id="yay" hidden>
-      Yayyy! I love you so much 🥹🫶🏻
+      Yeeeeyyy! I love you so much 🥹🫶🏻
     </p>
 
   </section>
-<div class="heart-burst" id="heartBurst"></div>
+
+  <div class="heart-burst" id="heartBurst"></div>
+
 </main>
 
 <nav hidden>
@@ -436,8 +440,13 @@ const messages = [
   "tu merse pyar hi nhi krta😭"
 ];
 
-function 
+
+// ===================================
+// ONE BIG HEART BURST
+// ===================================
+
 function celebrate() {
+
   if (finished) return;
 
   finished = true;
@@ -449,51 +458,38 @@ function celebrate() {
 
   const emojis = [
     "💖", "💕", "💗", "❤️",
-    "💘", "🌸", "✨", "🎀", "💝", "🥰"
+    "💘", "🌸", "✨", "🎀",
+    "💝", "🥰", "💞", "🩷"
   ];
 
-  // Multiple bursts
-  for (let round = 0; round < 4; round++) {
+  // ONLY ONE BURST WITH 60 EMOJIS
 
-    setTimeout(() => {
+  for (let i = 0; i < 60; i++) {
 
-      for (let i = 0; i < 22; i++) {
+    const piece = document.createElement("span");
 
-        const piece = document.createElement("span");
+    piece.className = "burst-piece";
 
-        piece.className = "burst-piece";
+    piece.textContent =
+      emojis[Math.floor(Math.random() * emojis.length)];
 
-        piece.textContent =
-          emojis[Math.floor(Math.random() * emojis.length)];
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 100 + Math.random() * 300;
 
-        const angle = Math.random() * Math.PI * 2;
-        const distance = 100 + Math.random() * 220;
+    piece.style.setProperty(
+      "--x",
+      Math.cos(angle) * distance + "px"
+    );
 
-        piece.style.setProperty(
-          "--x",
-          Math.cos(angle) * distance + "px"
-        );
+    piece.style.setProperty(
+      "--y",
+      Math.sin(angle) * distance + "px"
+    );
 
-        piece.style.setProperty(
-          "--y",
-          Math.sin(angle) * distance + "px"
-        );
+    burst.appendChild(piece);
 
-        burst.appendChild(piece);
-
-        setTimeout(() => piece.remove(), 1900);
-      }
-
-    }, round * 350);
+    setTimeout(() => piece.remove(), 1900);
   }
-}
- {
-  if (finished) return;
-
-  finished = true;
-
-  document.querySelector(".choices").style.display = "none";
-  document.getElementById("yay").hidden = false;
 }
 
 
@@ -506,7 +502,8 @@ no.addEventListener("pointerdown", e => {
   e.preventDefault();
   e.stopPropagation();
 
-  // After five touches, touching NO triggers YES
+  // AFTER FIVE TOUCHES, NO TRIGGERS YES
+
   if (taps >= 5) {
     celebrate();
     return;
@@ -520,7 +517,8 @@ no.addEventListener("pointerdown", e => {
 
   no.textContent = messages[taps - 1];
 
-  // YES grows progressively from first touch
+  // YES GROWS FROM FIRST TOUCH
+
   const progress = taps / 5;
 
   const yesWidth = 220 + (W - 220) * progress;
@@ -531,7 +529,8 @@ no.addEventListener("pointerdown", e => {
   yes.style.top = "50%";
   yes.style.fontSize = (1.2 + progress * 1.8) + "rem";
 
-  // FIFTH TOUCH: YES COVERS THE WHOLE SCREEN
+  // FIFTH TOUCH: YES COVERS WHOLE SCREEN
+
   if (taps === 5) {
 
     yes.style.position = "absolute";
@@ -543,7 +542,8 @@ no.addEventListener("pointerdown", e => {
     yes.style.borderRadius = "0";
     yes.style.zIndex = "5";
 
-    // NO can now overlap YES
+    // NO CAN NOW OVERLAP YES
+
     no.style.position = "absolute";
     no.style.transform = "none";
     no.style.zIndex = "10";
@@ -557,8 +557,7 @@ no.addEventListener("pointerdown", e => {
     return;
   }
 
-  // FIRST FOUR TOUCHES:
-  // NO MUST NEVER OVERLAP YES
+  // FIRST FOUR TOUCHES: NO NEVER OVERLAPS YES
 
   const noWidth = no.offsetWidth;
   const noHeight = no.offsetHeight;
