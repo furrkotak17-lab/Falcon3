@@ -4,88 +4,231 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Our Little Story ❤️</title>
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap">
+
 <style>
-:root { --pink: #f8c9d7; --paper: #fde4ec; --ink: #6b2440; color-scheme: light; }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; overflow: hidden; }
-body {
-  background: var(--pink); color: var(--ink); font-family: Georgia, serif;
-  display: flex; flex-direction: column; align-items: center;
+:root {
+  --pink: #f8c9d7;
+  --paper: #fde4ec;
+  --ink: #6b2440;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
   padding: 0;
 }
-.book { flex: 1; width: 100%; position: relative; perspective: 1600px; touch-action: none; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--pink);
+  color: var(--ink);
+  font-family: Georgia, serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.book {
+  flex: 1;
+  width: 100%;
+  position: relative;
+  perspective: 1600px;
+  touch-action: none;
+}
+
 .page {
-  position: absolute; inset: 0; background: var(--paper); padding: 24px;
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  padding: 24px;
   box-shadow: 0 0 30px rgba(107, 36, 64, .2);
-  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px;
-  text-align: center; transform-origin: left center; backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  transform-origin: left center;
+  backface-visibility: hidden;
   transition: transform .7s ease, visibility .7s;
 }
-.page.turned { transform: rotateY(-120deg); visibility: hidden; }
+
+.page.turned {
+  transform: rotateY(-120deg);
+  visibility: hidden;
+}
+
 .cover {
   background: var(--pink) url("page1.jpg") center / cover no-repeat;
 }
-h1 { font-size: 2rem; font-weight: normal; font-style: italic; }
-p { font-size: 1.15rem; line-height: 1.7; }
-nav { display: flex; align-items: center; gap: 24px; padding: 10px 0 max(10px, env(safe-area-inset-bottom)); }
-button {
-  font: inherit; color: var(--paper); background: var(--ink);
-  border: 0; border-radius: 30px; padding: 10px 22px;
+
+.second {
+  background: var(--paper) url("page2.jpg") center / cover no-repeat;
 }
-button:disabled { opacity: .3; }
-@media (prefers-reduced-motion: reduce) { .page { transition: none; } }
-nav { display: none; }
-.second { background: var(--paper) url("page2.jpg") center / cover no-repeat; }
-.video { background: #fde4ec; }
-.video video { width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; }
-.chalo { background: #ffebf4 url("page4.jpg") center / cover; color: #b0104f; gap: 36px; }
+
+.video {
+  background: #fde4ec;
+  padding: 0;
+}
+
+.video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  pointer-events: none;
+}
+
+.chalo {
+  background: #ffebf4 url("page4.jpg") center / cover;
+  color: #b0104f;
+  gap: 36px;
+}
+
 .chalo p {
-  font: 1.25rem/1.7 "Comic Sans MS", "Chalkboard SE", sans-serif; max-width: 300px; padding: 22px 18px;
-  background: rgba(255,250,247,.92); border: 2px dashed #f29ab8; border-radius: 28px;
+  font: 1.25rem/1.7 "Comic Sans MS", "Chalkboard SE", sans-serif;
+  max-width: 300px;
+  padding: 22px 18px;
+  background: rgba(255,250,247,.92);
+  border: 2px dashed #f29ab8;
+  border-radius: 28px;
 }
-#pakka { font: 700 1.5rem "Dancing Script", cursive; color: #fff; background: #e9507f; padding: 10px 30px; }
-.pop { animation: pop .5s ease-out; }
-@keyframes pop { from { transform: scale(.6); opacity: 0; } }
-.ask { background: #ffecf3 url("page5.jpg") top center / cover no-repeat; }
-.choices { position: absolute; top: 47%; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+
+#pakka {
+  font: 700 1.5rem "Dancing Script", cursive;
+  color: white;
+  background: #e9507f;
+  padding: 10px 30px;
+}
+
+.ask {
+  background: #ffecf3 url("page5.jpg") top center / cover no-repeat;
+}
+
+.choices {
+  position: static;
+}
+
 .choices button {
-  font: 1.2rem "Comic Sans MS", "Chalkboard SE", sans-serif; border: 0; border-radius: 40px;
-  padding: .6em 1.3em; max-width: 92%; background: #e8185a; color: #fff; transition: font-size .25s;
+  font: 1.2rem "Comic Sans MS", "Chalkboard SE", sans-serif;
+  border: 0;
+  border-radius: 40px;
+  padding: .6em 1.3em;
+  background: #e8185a;
+  color: white;
 }
-.choices #no { background: #fff; color: #b0104f; border: 2px solid #f29ab8; font-size: 1.1rem; }
+
+.choices #yes,
+.choices #no {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.choices #yes {
+  top: 52%;
+  z-index: 1;
+  width: 220px;
+  height: 64px;
+  padding: 0;
+  transition: all .3s ease;
+}
+
+.choices #no {
+  top: 62%;
+  z-index: 2;
+  width: max-content;
+  max-width: 80%;
+  background: white;
+  color: #b0104f;
+  border: 2px solid #f29ab8;
+  font-size: 1.1rem;
+  transition: left .15s, top .15s;
+}
+
 #yay {
-  position: absolute; top: 47%; left: 24px; right: 24px; padding: 24px; text-align: center; border-radius: 24px;
-  background: #fffaf7; color: #c2185b; font: 1.5rem/1.6 "Comic Sans MS", "Chalkboard SE", sans-serif;
+  position: absolute;
+  z-index: 3;
+  top: 47%;
+  left: 24px;
+  right: 24px;
+  padding: 24px;
+  text-align: center;
+  border-radius: 24px;
+  background: #fffaf7;
+  color: #c2185b;
+  font: 1.5rem/1.6 "Comic Sans MS", "Chalkboard SE", sans-serif;
 }
-#yay[hidden] { display: none; }
-.choices { position: static; }
-.choices #yes, .choices #no { position: absolute; left: 50%; transform: translate(-50%, -50%); }
-.choices #yes { top: 52%; z-index: 1; width: 220px; height: 64px; padding: 0; max-width: none; transition: all .3s; }
-.choices #no { top: 62%; z-index: 2; transition: left .2s, top .2s; }
-#yay { z-index: 3; }
-.choices #no { width: max-content; max-width: 80%; }
+
+#yay[hidden] {
+  display: none;
+}
+
+.pop {
+  animation: pop .5s ease-out;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(.6);
+    opacity: 0;
+  }
+}
+
+nav {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    transition: none;
+  }
+}
 </style>
 </head>
+
 <body>
 
 <main class="book" id="book">
+
+  <!-- PAGE 1 -->
   <section class="page cover" aria-label="Our photo"></section>
+
+  <!-- PAGE 2 -->
   <section class="page second" aria-label="I love you note"></section>
+
+  <!-- PAGE 3 -->
   <section class="page video">
     <video src="page3.mp4" loop playsinline preload="auto"></video>
   </section>
+
+  <!-- PAGE 4 -->
   <section class="page chalo">
     <p>Chalo babu ek question puchti hu bilkul sahi sahi answer dena smjaa😡</p>
     <button id="pakka">haa babu pkka</button>
   </section>
+
+  <!-- PAGE 5 -->
   <section class="page ask">
+
     <div class="choices">
       <button id="yes">Yes ofcourse💖</button>
       <button id="no">No</button>
     </div>
-    <p id="yay" hidden>Yayyy! I love you so much 🥹❤️</p>
+
+    <p id="yay" hidden>
+      Yayyy! I love you so much 🥹❤️
+    </p>
+
   </section>
+
 </main>
 
 <nav hidden>
@@ -99,49 +242,72 @@ const pages = [...document.querySelectorAll(".page")];
 const book = document.getElementById("book");
 const video = document.querySelector("video");
 
-// loops while its page is open, stops when you turn away
+const back = document.getElementById("back");
+const next = document.getElementById("next");
+
+let current = 0;
+let startX = 0;
+let dragging = null;
+
+// VIDEO CONTROL
 function playVideo() {
   if (pages[current].contains(video)) {
     video.muted = false;
-    video.play().catch(() => { video.muted = true; video.play().catch(() => {}); });
+
+    video.play().catch(() => {
+      video.muted = true;
+      video.play().catch(() => {});
+    });
+
   } else {
     video.pause();
     video.currentTime = 0;
   }
 }
-const back = document.getElementById("back");
-const next = document.getElementById("next");
-let current = 0, startX = 0;
 
+// PAGE TURNING
 function show(n) {
   current = Math.max(0, Math.min(n, pages.length - 1));
+
   pages.forEach((page, i) => {
     page.style.zIndex = pages.length - i;
     page.classList.toggle("turned", i < current);
   });
+
   playVideo();
+
   back.disabled = current === 0;
   next.disabled = current === pages.length - 1;
-  document.getElementById("count").textContent = `${current + 1} / ${pages.length}`;
+
+  document.getElementById("count").textContent =
+    `${current + 1} / ${pages.length}`;
 }
 
 back.onclick = () => show(current - 1);
 next.onclick = () => show(current + 1);
-let dragging = null;
 
+// SWIPE PAGE TURNING
 book.addEventListener("pointerdown", e => {
   startX = e.clientX;
   book.setPointerCapture(e.pointerId);
 });
 
-// The page follows your finger
 book.addEventListener("pointermove", e => {
   if (!book.hasPointerCapture(e.pointerId)) return;
+
   const dx = e.clientX - startX;
-  if (dx >= 0 || current === pages.length - 1 || pages[current].classList.contains("chalo")) return;
+
+  if (
+    dx >= 0 ||
+    current === pages.length - 1 ||
+    pages[current].classList.contains("chalo")
+  ) return;
+
   dragging = pages[current];
   dragging.style.transition = "none";
-  dragging.style.transform = `rotateY(${Math.max(-120, dx / book.clientWidth * 150)}deg)`;
+
+  dragging.style.transform =
+    `rotateY(${Math.max(-120, dx / book.clientWidth * 150)}deg)`;
 });
 
 function release(e) {
@@ -150,90 +316,123 @@ function release(e) {
     dragging.style.transform = "";
     dragging = null;
   }
+
   const dx = e.clientX - startX;
+
   if (e.type !== "pointerup") return;
+
   if (dx < -45 && pages[current].classList.contains("chalo")) return;
-  if (Math.abs(dx) > 45) show(current + (dx < 0 ? 1 : -1));
-  else playVideo(); // a tap turns the sound on if the phone blocked it
+
+  if (Math.abs(dx) > 45) {
+    show(current + (dx < 0 ? 1 : -1));
+  } else {
+    playVideo();
+  }
 }
+
 book.addEventListener("pointerup", release);
 book.addEventListener("pointercancel", release);
+
 book.addEventListener("dragstart", e => e.preventDefault());
+
 document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") show(current + 1);
   if (e.key === "ArrowLeft") show(current - 1);
 });
-const yes = document.getElementById("yes"), no = document.getElementById("no");
-let taps = 0, lastNo = 0;
-[yes, no].forEach(b => ["pointerdown", "pointerup"].forEach(t => b.addEventListener(t, e => e.stopPropagation())));
-// "No" runs away, and "Yes" grows until it fills the screen
-function runAway(e) {
-  e.preventDefault();
-  taps++;
-  lastNo = Date.now();
-  no.textContent = ["heinn🥺", "schmee💔", "babu sochle😡", "pit dungi ab😡", "tu merse pyar hi nhi krta😭"][Math.min(taps - 1, 4)];
-  const page = no.closest(".page"), W = page.clientWidth, H = page.clientHeight;
-  const full = taps > 5, t = Math.min(taps, 5) / 5;
-  yes.style.width = (full ? W : 220 + (W * .9 - 220) * t) + "px";
-  yes.style.height = (full ? H : 64 + (H * .3 - 64) * t) + "px";
-  yes.style.top = full ? "50%" : "52%";
-  yes.style.fontSize = (full ? 3.4 : 1.2 + 1.2 * t) + "rem";
-  yes.style.borderRadius = full ? "0px" : "40px";
-  // first five touches: stay above or below Yes. After that: anywhere
-  const y = full ? 10 + Math.random() * 80
-    : Math.random() < .35 ? 7 + Math.random() * 7 : 74 + Math.random() * 18;
-  no.style.left = 40 + Math.random() * 20 + "%";
-  no.style.top = y + "%";
-}
-no.addEventListener("pointerdown", runAway);
 
-yes.addEventListener("click", () => {
-  if (Date.now() - lastNo < 500) return; // not the same touch as No
+// YES AND NO BUTTONS
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+
+let taps = 0;
+
+[yes, no].forEach(button => {
+  ["pointerdown", "pointerup"].forEach(event => {
+    button.addEventListener(event, e => e.stopPropagation());
+  });
+});
+
+// SHOW FINAL LOVE MESSAGE
+function celebrate() {
   document.querySelector(".choices").style.display = "none";
   document.getElementById("yay").hidden = false;
+}
+
+// NO BUTTON RUNS AWAY
+function runAway(e) {
+  e.preventDefault();
+
+  taps++;
+
+  const messages = [
+    "heinn🥺",
+    "schmee💔",
+    "babu sochle😡",
+    "pit dungi ab😡",
+    "tu merse pyar hi nhi krta😭"
+  ];
+
+  no.textContent = messages[Math.min(taps - 1, messages.length - 1)];
+
+  // YES BUTTON GROWS
+  const page = no.closest(".page");
+  const W = page.clientWidth;
+  const H = page.clientHeight;
+
+  const progress = Math.min(taps / 5, 1);
+
+  yes.style.width = (220 + (W - 220) * progress) + "px";
+  yes.style.height = (64 + (H - 64) * progress) + "px";
+  yes.style.top = "50%";
+  yes.style.fontSize = (1.2 + 2.2 * progress) + "rem";
+  yes.style.borderRadius = progress >= 1 ? "0px" : "40px";
+
+  // NO BUTTON RANDOM POSITION
+  no.style.transform = "none";
+
+  const maxX = Math.max(0, W - no.offsetWidth);
+  const maxY = Math.max(0, H - no.offsetHeight);
+
+  no.style.left = Math.random() * maxX + "px";
+  no.style.top = Math.random() * maxY + "px";
+
+  // AFTER FIVE NO ATTEMPTS, YES WINS ❤️
+  if (taps >= 5) {
+    setTimeout(celebrate, 350);
+  }
+}
+
+no.addEventListener("pointerdown", runAway);
+
+// YES BUTTON CLICK
+yes.addEventListener("click", celebrate);
+
+// PAKKA BUTTON
+const pakka = document.getElementById("pakka");
+const chalo = document.querySelector(".chalo");
+const ask = document.querySelector(".ask");
+
+["pointerdown", "pointerup"].forEach(event => {
+  pakka.addEventListener(event, e => e.stopPropagation());
 });
 
-const pakka = document.getElementById("pakka");
-const chalo = document.querySelector(".chalo"), ask = document.querySelector(".ask");
-["pointerdown", "pointerup"].forEach(t => pakka.addEventListener(t, e => e.stopPropagation()));
 pakka.addEventListener("click", () => {
   chalo.style.transition = "none";
+
   ask.classList.add("pop");
+
   show(current + 1);
-  setTimeout(() => { chalo.style.transition = ""; ask.classList.remove("pop"); }, 600);
+
+  setTimeout(() => {
+    chalo.style.transition = "";
+    ask.classList.remove("pop");
+  }, 600);
 });
 
+// INITIAL PAGE
 show(0);
-  <script>
-(function () {
-  const LIMIT = 5;   // "No" works normally this many times
-  let taps = 0;
 
-  function find(word) {
-    const buttons = [...document.querySelectorAll('button, [role="button"]')];
-    return buttons.find(b => new RegExp('^' + word + '\\b', 'i').test(b.textContent.trim()))
-        || buttons.find(b => new RegExp('^' + word + '([-_]?(btn|button))?$', 'i').test(b.id));
-  }
-
-  let noBtn = null;
-  document.addEventListener('click', function (e) {
-    const btn = e.target.closest('button, [role="button"]');
-    if (!btn) return;
-    if (!noBtn && btn === find('no')) noBtn = btn;  // remembered even if its text changes
-    if (btn !== noBtn) return;
-
-    taps++;
-    if (taps > LIMIT) {
-      const yes = find('yes');
-      if (yes) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        yes.click();   // taps "Yes" for him
-      }
-    }
-  }, true);
-})();
 </script>
-</script>
+
 </body>
 </html>
