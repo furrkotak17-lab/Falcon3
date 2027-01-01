@@ -374,38 +374,113 @@ function runAway(e) {
 
   no.textContent = messages[Math.min(taps - 1, messages.length - 1)];
 
-  // YES BUTTON GROWS
+  
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+
+let taps = 0;
+
+const messages = [
+  "heinn🥺",
+  "schmee💔",
+  "babu sochle😡",
+  "pit dungi ab😡",
+  "tu merse pyar hi nhi krta😭"
+];
+
+function celebrate() {
+  document.querySelector(".choices").style.display = "none";
+  document.getElementById("yay").hidden = false;
+}
+
+no.addEventListener("pointerdown", e => {
+  e.preventDefault();
+  e.stopPropagation();
+
+  taps++;
+
   const page = no.closest(".page");
   const W = page.clientWidth;
   const H = page.clientHeight;
 
+  no.textContent = messages[Math.min(taps - 1, 4)];
+
+  // YES grows from the FIRST touch
   const progress = Math.min(taps / 5, 1);
 
-  yes.style.width = (220 + (W - 220) * progress) + "px";
-  yes.style.height = (64 + (H - 64) * progress) + "px";
-  yes.style.top = "50%";
-  yes.style.fontSize = (1.2 + 2.2 * progress) + "rem";
-  yes.style.borderRadius = progress >= 1 ? "0px" : "40px";
+  const yesWidth = 220 + (W - 220) * progress;
+  const yesHeight = 64 + (H - 64) * progress;
 
-  // NO BUTTON RANDOM POSITION
-  no.style.transform = "none";
+  yes.style.width = yesWidth + "px";
+  yes.style.height = yesHeight + "px";
+  yes.style.fontSize = (1.2 + progress * 1.8) + "rem";
 
-  const maxX = Math.max(0, W - no.offsetWidth);
-  const maxY = Math.max(0, H - no.offsetHeight);
-
-  no.style.left = Math.random() * maxX + "px";
-  no.style.top = Math.random() * maxY + "px";
-
-  // AFTER FIVE NO ATTEMPTS, YES WINS ❤️
   if (taps >= 5) {
-    setTimeout(celebrate, 350);
+    // Full screen YES
+    yes.style.position = "absolute";
+    yes.style.left = "0";
+    yes.style.top = "0";
+    yes.style.transform = "none";
+    yes.style.width = "100%";
+    yes.style.height = "100%";
+    yes.style.borderRadius = "0";
+    yes.style.zIndex = "5";
+
+    // NO can now overlap YES
+    no.style.position = "absolute";
+    no.style.transform = "none";
+    no.style.zIndex = "10";
+
+    no.style.left = Math.random() * Math.max(0, W - no.offsetWidth) + "px";
+    no.style.top = Math.random() * Math.max(0, H - no.offsetHeight) + "px";
+
+    return;
   }
-}
 
-no.addEventListener("pointerdown", runAway);
+  // Keep NO outside YES for first four touches
+  const noWidth = no.offsetWidth;
+  const noHeight = no.offsetHeight;
 
-// YES BUTTON CLICK
+  const yesLeft = (W - yesWidth) / 2;
+  const yesTop = (H - yesHeight) / 2;
+
+  let found = false;
+  let x, y;
+
+  for (let i = 0; i < 200; i++) {
+    x = Math.random() * Math.max(0, W - noWidth);
+    y = Math.random() * Math.max(0, H - noHeight);
+
+    const overlap =
+      x < yesLeft + yesWidth &&
+      x + noWidth > yesLeft &&
+      y < yesTop + yesHeight &&
+      y + noHeight > yesTop;
+
+    if (!overlap) {
+      found = true;
+      break;
+    }
+  }
+
+  if (found) {
+    no.style.transform = "none";
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+  }
+});
+
+// After fifth touch, NO automatically presses YES
+no.addEventListener("click", e => {
+  if (taps >= 5) {
+    e.preventDefault();
+    e.stopPropagation();
+    celebrate();
+  }
+});
+
 yes.addEventListener("click", celebrate);
+
 
 // PAKKA BUTTON
 const pakka = document.getElementById("pakka");
