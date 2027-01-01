@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
 <title>Our Little Story ❤️</title>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap">
@@ -36,6 +35,11 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .book {
@@ -199,10 +203,7 @@ body {
 }
 
 @keyframes pop {
-  from {
-    transform: scale(.6);
-    opacity: 0;
-  }
+  from { transform: scale(.6); opacity: 0; }
 }
 
 /* HEART BURST */
@@ -229,51 +230,196 @@ body {
     transform: translate(-50%, -50%) scale(.3) rotate(0deg);
     opacity: 1;
   }
-
   100% {
-    transform:
-      translate(
-        calc(-50% + var(--x)),
-        calc(-50% + var(--y))
-      )
-      scale(1.5)
-      rotate(360deg);
+    transform: translate(
+      calc(-50% + var(--x)),
+      calc(-50% + var(--y))
+    ) scale(1.5) rotate(360deg);
     opacity: 0;
   }
 }
 
-/* FINAL SURPRISE PAGE */
+/* GAME AND LETTER SCREENS */
 
-.final {
+.overlay-page {
   display: none;
   position: fixed;
   inset: 0;
-  width: 100vw;
+  width: 100%;
+  height: 100%;
   height: 100dvh;
   z-index: 9999;
-  background: #ffebf4;
-  color: #b0104f;
-  transform: none;
-  transition: none;
-  visibility: visible;
-  transform-origin: center;
-  backface-visibility: visible;
+  overflow: hidden;
 }
 
-.final.visible {
+.overlay-page.visible {
   display: flex;
   animation: surprisePop .4s ease-out;
 }
 
 @keyframes surprisePop {
-  from {
-    opacity: 0;
-    transform: scale(.85);
+  from { opacity: 0; transform: scale(.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* TIC TAC TOE */
+
+#gamePage {
+  background: #ffe5ef;
+  color: #9c2451;
+  align-items: center;
+  justify-content: center;
+  padding: max(8px, env(safe-area-inset-top)) 12px
+           max(8px, env(safe-area-inset-bottom));
+  font-family: "Comic Sans MS", "Chalkboard SE", sans-serif;
+}
+
+.game-content {
+  width: min(100%, 390px);
+  height: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: clamp(5px, 1.5dvh, 12px);
+  overflow: hidden;
+}
+
+/* ONLY THE INTRO BOX REMAINS */
+
+.game-intro {
+  width: 100%;
+  padding: 12px 14px;
+  background: #fff7fa;
+  border: 2px dashed #e88eae;
+  border-radius: 18px;
+  color: #a52d59;
+  font-size: clamp(15px, 4vw, 18px);
+  line-height: 1.5;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* BIGGER BOARD */
+
+.board {
+  width: min(82vw, 43dvh, 340px);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
+  flex-shrink: 1;
+  min-height: 0;
+}
+
+.cell {
+  border: 2px solid #ef9ab8;
+  border-radius: 17px;
+  background: #ffc9dc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px;
+  box-shadow: 0 3px 6px rgba(155, 32, 82, .12);
+}
+
+.cell img {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.restart-btn {
+  background: #c2185b;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(145, 20, 73, .2);
+  flex-shrink: 0;
+}
+
+.restart-btn:active {
+  transform: scale(.96);
+}
+
+/* RESULT POPUP */
+
+.game-result {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  background: rgba(255, 220, 234, .96);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.game-result.visible {
+  display: flex;
+  animation: resultPop .35s ease-out;
+}
+
+.result-message {
+  background: #fff8fb;
+  color: #c2185b;
+  border: 3px solid #f19cba;
+  border-radius: 25px;
+  padding: 25px 20px;
+  width: min(100%, 340px);
+  font: bold clamp(23px, 6vw, 30px) "Comic Sans MS", sans-serif;
+  box-shadow: 0 8px 25px rgba(145, 20, 73, .2);
+  text-align: center;
+}
+
+@keyframes resultPop {
+  from { opacity: 0; transform: scale(.65); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* BLANK LETTER PAGE */
+
+#letterPage {
+  background: #ffebf4;
+  z-index: 10002;
+}
+
+/* SMALL SCREEN ADJUSTMENTS */
+
+@media (max-height: 650px) {
+  .game-content {
+    gap: 5px;
   }
 
-  to {
-    opacity: 1;
-    transform: scale(1);
+  .game-intro {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+
+  .board {
+    width: min(75vw, 39dvh, 280px);
+    gap: 5px;
+  }
+
+  .cell {
+    border-radius: 12px;
+  }
+
+  .restart-btn {
+    padding: 9px 22px;
+    font-size: 14px;
   }
 }
 
@@ -282,13 +428,9 @@ nav {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page {
-    transition: none;
-  }
-
-  .final.visible {
-    animation: none;
-  }
+  .page { transition: none; }
+  .overlay-page.visible,
+  .game-result.visible { animation: none; }
 }
 </style>
 </head>
@@ -297,49 +439,72 @@ nav {
 
 <main class="book" id="book">
 
-  <!-- PAGE 1 -->
   <section class="page cover" aria-label="Our photo"></section>
 
-  <!-- PAGE 2 -->
   <section class="page second" aria-label="I love you note"></section>
 
-  <!-- PAGE 3 -->
   <section class="page video">
     <video src="page3.mp4" loop playsinline preload="auto"></video>
   </section>
 
-  <!-- PAGE 4 -->
   <section class="page chalo">
     <p>Chalo babu ek question puchti hu bilkul sahi sahi answer dena smjaa😡🫰🏻</p>
     <button id="pakka">haa babu pkka</button>
   </section>
 
-  <!-- PAGE 5 -->
   <section class="page ask">
-
     <div class="choices">
       <button id="yes">Yes ofcourse💖</button>
       <button id="no">No</button>
     </div>
 
     <div id="yay" hidden>
-      Yeeyyy! I love you so much 🥹🫶🏻
-
+      Yeeyyy!! I love you so much🥹🫶🏻
       <button id="finalSurprise">
-        Time to see my final surprise 💝
+        Time to see your final surprise💝
       </button>
     </div>
-
   </section>
 
-  <!-- HEART BURST -->
   <div class="heart-burst" id="heartBurst"></div>
-
 </main>
 
-<!-- PAGE 6: OUTSIDE THE BOOK, BLANK FOR NOW -->
-<section class="final" id="finalPage">
+<!-- TIC TAC TOE PAGE -->
+
+<section class="overlay-page" id="gamePage">
+  <div class="game-content">
+
+    <div class="game-intro">
+      Hehe itni jldi surprise nhi Milne vala<br>
+      Uske liye jeetna pdega😌
+    </div>
+
+    <div class="board" id="board">
+      <button class="cell" data-index="0" aria-label="Cell 1"></button>
+      <button class="cell" data-index="1" aria-label="Cell 2"></button>
+      <button class="cell" data-index="2" aria-label="Cell 3"></button>
+      <button class="cell" data-index="3" aria-label="Cell 4"></button>
+      <button class="cell" data-index="4" aria-label="Cell 5"></button>
+      <button class="cell" data-index="5" aria-label="Cell 6"></button>
+      <button class="cell" data-index="6" aria-label="Cell 7"></button>
+      <button class="cell" data-index="7" aria-label="Cell 8"></button>
+      <button class="cell" data-index="8" aria-label="Cell 9"></button>
+    </div>
+
+    <button class="restart-btn" id="restartGame">
+      Restart game ↻
+    </button>
+
+  </div>
 </section>
+
+<div class="game-result" id="gameResult">
+  <div class="result-message" id="resultMessage"></div>
+</div>
+
+<!-- BLANK LETTER PAGE -->
+
+<section class="overlay-page" id="letterPage"></section>
 
 <nav hidden>
   <button id="back">Back</button>
@@ -348,12 +513,11 @@ nav {
 </nav>
 
 <script>
-
 // ===================================
 // PAGE TURNING
 // ===================================
 
-const pages = [...document.querySelectorAll(".page")];
+const pages = [...document.querySelectorAll("#book > .page")];
 const book = document.getElementById("book");
 const video = document.querySelector("video");
 
@@ -363,20 +527,15 @@ const next = document.getElementById("next");
 let current = 0;
 let startX = 0;
 let dragging = null;
-
-// Once the Valentine page is reached,
-// previous-page navigation is locked.
 let backLocked = false;
 
 function playVideo() {
   if (pages[current].contains(video)) {
     video.muted = false;
-
     video.play().catch(() => {
       video.muted = true;
       video.play().catch(() => {});
     });
-
   } else {
     video.pause();
     video.currentTime = 0;
@@ -384,16 +543,11 @@ function playVideo() {
 }
 
 function show(n) {
-
-  // Never allow going backwards after Valentine page
   if (backLocked && n < current) return;
 
   current = Math.max(0, Math.min(n, pages.length - 1));
 
-  // Lock backwards navigation upon entering Page 5
-  if (current === 4) {
-    backLocked = true;
-  }
+  if (current === 4) backLocked = true;
 
   pages.forEach((page, i) => {
     page.style.zIndex = pages.length - i;
@@ -412,17 +566,12 @@ function show(n) {
 back.onclick = () => show(current - 1);
 next.onclick = () => show(current + 1);
 
-
 // ===================================
 // SWIPE ANIMATION
 // ===================================
 
 book.addEventListener("pointerdown", e => {
-
-  // No swiping on buttons
   if (e.target.closest("button")) return;
-
-  // No swiping at all on Valentine question page
   if (backLocked) return;
 
   startX = e.clientX;
@@ -430,7 +579,6 @@ book.addEventListener("pointerdown", e => {
 });
 
 book.addEventListener("pointermove", e => {
-
   if (!book.hasPointerCapture(e.pointerId)) return;
 
   const dx = e.clientX - startX;
@@ -443,13 +591,11 @@ book.addEventListener("pointermove", e => {
 
   dragging = pages[current];
   dragging.style.transition = "none";
-
   dragging.style.transform =
     `rotateY(${Math.max(-120, dx / book.clientWidth * 150)}deg)`;
 });
 
 function release(e) {
-
   if (dragging) {
     dragging.style.transition = "";
     dragging.style.transform = "";
@@ -457,10 +603,7 @@ function release(e) {
   }
 
   const dx = e.clientX - startX;
-
   if (e.type !== "pointerup") return;
-
-  // Lock previous-page swiping on Valentine page
   if (backLocked) return;
 
   if (dx < -45 && pages[current].classList.contains("chalo")) return;
@@ -474,20 +617,12 @@ function release(e) {
 
 book.addEventListener("pointerup", release);
 book.addEventListener("pointercancel", release);
-
 book.addEventListener("dragstart", e => e.preventDefault());
 
 document.addEventListener("keydown", e => {
-
-  if (e.key === "ArrowRight") {
-    show(current + 1);
-  }
-
-  if (e.key === "ArrowLeft" && !backLocked) {
-    show(current - 1);
-  }
+  if (e.key === "ArrowRight") show(current + 1);
+  if (e.key === "ArrowLeft" && !backLocked) show(current - 1);
 });
-
 
 // ===================================
 // PAKKA BUTTON
@@ -502,11 +637,8 @@ const ask = document.querySelector(".ask");
 });
 
 pakka.addEventListener("click", () => {
-
   chalo.style.transition = "none";
-
   ask.classList.add("pop");
-
   show(current + 1);
 
   setTimeout(() => {
@@ -514,7 +646,6 @@ pakka.addEventListener("click", () => {
     ask.classList.remove("pop");
   }, 600);
 });
-
 
 // ===================================
 // VALENTINE YES / NO GAME
@@ -534,65 +665,45 @@ const messages = [
   "tu merse pyar hi nhi krta😭"
 ];
 
-
 // ===================================
-// ONE BIG HEART BURST
+// HEART BURST
 // ===================================
 
 function celebrate() {
-
   if (finished) return;
-
   finished = true;
 
   document.querySelector(".choices").style.display = "none";
   document.getElementById("yay").hidden = false;
 
   const burst = document.getElementById("heartBurst");
-
   const emojis = [
-    "💖", "💕", "💗", "❤️",
-    "💘", "🌸", "✨", "🎀",
-    "💝", "🥰", "💞", "🩷"
+    "💖", "💕", "💗", "❤️", "💘", "🌸",
+    "✨", "🎀", "💝", "🥰", "💞", "🩷"
   ];
 
-  // ONE BURST WITH 60 EMOJIS
-
   for (let i = 0; i < 60; i++) {
-
     const piece = document.createElement("span");
-
     piece.className = "burst-piece";
-
     piece.textContent =
       emojis[Math.floor(Math.random() * emojis.length)];
 
     const angle = Math.random() * Math.PI * 2;
     const distance = 100 + Math.random() * 300;
 
-    piece.style.setProperty(
-      "--x",
-      Math.cos(angle) * distance + "px"
-    );
-
-    piece.style.setProperty(
-      "--y",
-      Math.sin(angle) * distance + "px"
-    );
+    piece.style.setProperty("--x", Math.cos(angle) * distance + "px");
+    piece.style.setProperty("--y", Math.sin(angle) * distance + "px");
 
     burst.appendChild(piece);
-
     setTimeout(() => piece.remove(), 1900);
   }
 }
-
 
 // ===================================
 // NO BUTTON RUNS AWAY
 // ===================================
 
 no.addEventListener("pointerdown", e => {
-
   e.preventDefault();
   e.stopPropagation();
 
@@ -609,10 +720,7 @@ no.addEventListener("pointerdown", e => {
 
   no.textContent = messages[taps - 1];
 
-  // YES GROWS FROM FIRST TOUCH
-
   const progress = taps / 5;
-
   const yesWidth = 220 + (W - 220) * progress;
   const yesHeight = 64 + (H - 64) * progress;
 
@@ -621,10 +729,7 @@ no.addEventListener("pointerdown", e => {
   yes.style.top = "50%";
   yes.style.fontSize = (1.2 + progress * 1.8) + "rem";
 
-  // FIFTH TOUCH: YES COVERS WHOLE SCREEN
-
   if (taps === 5) {
-
     yes.style.position = "absolute";
     yes.style.left = "0";
     yes.style.top = "0";
@@ -640,18 +745,14 @@ no.addEventListener("pointerdown", e => {
 
     no.style.left =
       Math.random() * Math.max(0, W - no.offsetWidth) + "px";
-
     no.style.top =
       Math.random() * Math.max(0, H - no.offsetHeight) + "px";
 
     return;
   }
 
-  // FIRST FOUR TOUCHES: NO NEVER OVERLAPS YES
-
   const noWidth = no.offsetWidth;
   const noHeight = no.offsetHeight;
-
   const yesLeft = (W - yesWidth) / 2;
   const yesTop = (H - yesHeight) / 2;
 
@@ -659,7 +760,6 @@ no.addEventListener("pointerdown", e => {
   let found = false;
 
   for (let i = 0; i < 500; i++) {
-
     x = Math.random() * Math.max(0, W - noWidth);
     y = Math.random() * Math.max(0, H - noHeight);
 
@@ -680,55 +780,285 @@ no.addEventListener("pointerdown", e => {
     no.style.left = x + "px";
     no.style.top = y + "px";
   }
-
 });
 
-
-// ===================================
-// YES BUTTON CLICK
-// ===================================
-
-yes.addEventListener("pointerdown", e => {
-  e.stopPropagation();
-});
+yes.addEventListener("pointerdown", e => e.stopPropagation());
 
 yes.addEventListener("click", e => {
   e.stopPropagation();
   celebrate();
 });
 
-
 // ===================================
-// FINAL SURPRISE BUTTON
+// OPEN TIC TAC TOE
 // ===================================
 
 const finalSurprise = document.getElementById("finalSurprise");
-const finalPage = document.getElementById("finalPage");
+const gamePage = document.getElementById("gamePage");
 
 finalSurprise.addEventListener("pointerdown", e => {
   e.stopPropagation();
 });
 
 finalSurprise.addEventListener("click", e => {
-
   e.preventDefault();
   e.stopPropagation();
 
-  // Hide the book completely
   book.style.display = "none";
-
-  // Show the blank final page with pop animation
-  finalPage.classList.add("visible");
-
+  gamePage.classList.add("visible");
+  startNewGame();
 });
 
+// ===================================
+// TIC TAC TOE GAME
+// ===================================
+
+const cells = [...document.querySelectorAll(".cell")];
+const restartGame = document.getElementById("restartGame");
+const gameResult = document.getElementById("gameResult");
+const resultMessage = document.getElementById("resultMessage");
+const letterPage = document.getElementById("letterPage");
+
+const PLAYER = "X";
+const BOT = "O";
+
+const swordsImage = "swords.png";
+const heartImage = "heart.png";
+
+const winningLines = [
+  [0, 1, 2], [3, 4, 5], [6, 7, 8],
+  [0, 3, 6], [1, 4, 7], [2, 5, 8],
+  [0, 4, 8], [2, 4, 6]
+];
+
+let boardState = Array(9).fill("");
+let gameOver = false;
+let botThinking = false;
+let failedAttempts = 0;
+
+function getWinner(state) {
+  for (const line of winningLines) {
+    const [a, b, c] = line;
+
+    if (
+      state[a] &&
+      state[a] === state[b] &&
+      state[a] === state[c]
+    ) return state[a];
+  }
+
+  return state.every(Boolean) ? "draw" : null;
+}
+
+function renderBoard() {
+  cells.forEach((cell, index) => {
+    cell.innerHTML = "";
+    const mark = boardState[index];
+
+    if (mark) {
+      const img = document.createElement("img");
+      img.src = mark === PLAYER ? swordsImage : heartImage;
+      img.alt = mark === PLAYER ? "Pink crossed swords" : "Pink heart";
+      cell.appendChild(img);
+    }
+
+    cell.disabled = Boolean(mark) || gameOver || botThinking;
+  });
+}
+
+function startNewGame() {
+  boardState = Array(9).fill("");
+  gameOver = false;
+  botThinking = false;
+
+  gameResult.classList.remove("visible");
+  renderBoard();
+}
+
+function finishGame(result) {
+  gameOver = true;
+  botThinking = false;
+  renderBoard();
+
+  if (result === PLAYER) {
+    resultMessage.textContent = "jeet gya dayumm🥹";
+    gameResult.classList.add("visible");
+
+    setTimeout(() => {
+      gameResult.classList.remove("visible");
+      gamePage.classList.remove("visible");
+      letterPage.classList.add("visible");
+    }, 2300);
+
+    return;
+  }
+
+  failedAttempts++;
+
+  if (result === BOT) {
+    resultMessage.innerHTML =
+      'haar gya na mere aage😌<br><br><button class="restart-btn" id="tryAgain">Try Again 💗</button>';
+  } else {
+    resultMessage.innerHTML =
+      'it's a draw, try again🤭<br><br><button class="restart-btn" id="tryAgain">Try Again 💗</button>';
+  }
+
+  gameResult.classList.add("visible");
+
+  document.getElementById("tryAgain").addEventListener("click", () => {
+    startNewGame();
+  });
+}
+
+// ===================================
+// EXTREME MODE
+// ===================================
+
+function minimax(state, isBotTurn, depth) {
+  const result = getWinner(state);
+
+  if (result === BOT) return 10 - depth;
+  if (result === PLAYER) return depth - 10;
+  if (result === "draw") return 0;
+
+  if (isBotTurn) {
+    let best = -Infinity;
+
+    for (let i = 0; i < 9; i++) {
+      if (!state[i]) {
+        state[i] = BOT;
+        best = Math.max(best, minimax(state, false, depth + 1));
+        state[i] = "";
+      }
+    }
+
+    return best;
+  }
+
+  let best = Infinity;
+
+  for (let i = 0; i < 9; i++) {
+    if (!state[i]) {
+      state[i] = PLAYER;
+      best = Math.min(best, minimax(state, true, depth + 1));
+      state[i] = "";
+    }
+  }
+
+  return best;
+}
+
+function getBestBotMove() {
+  const moves = [];
+
+  for (let i = 0; i < 9; i++) {
+    if (!boardState[i]) {
+      boardState[i] = BOT;
+      const score = minimax(boardState, false, 0);
+      boardState[i] = "";
+      moves.push({ index: i, score });
+    }
+  }
+
+  moves.sort((a, b) => b.score - a.score);
+
+  if (Math.random() < 0.07 && moves.length > 1) {
+    const weakerMoves = moves.filter(move =>
+      move.score < moves[0].score
+    );
+
+    if (weakerMoves.length) {
+      return weakerMoves[
+        Math.floor(Math.random() * weakerMoves.length)
+      ].index;
+    }
+  }
+
+  return moves[0]?.index ?? -1;
+}
+
+// ===================================
+// EASY MODE
+// ===================================
+
+function getEasyBotMove() {
+  const available = boardState
+    .map((value, index) => value === "" ? index : -1)
+    .filter(index => index !== -1);
+
+  if (!available.length) return -1;
+
+  if (Math.random() < 0.35) {
+    for (const index of available) {
+      boardState[index] = PLAYER;
+      const result = getWinner(boardState);
+      boardState[index] = "";
+
+      if (result === PLAYER) return index;
+    }
+  }
+
+  return available[Math.floor(Math.random() * available.length)];
+}
+
+// ===================================
+// BOT TURN
+// ===================================
+
+function botTurn() {
+  if (gameOver) return;
+
+  botThinking = true;
+  renderBoard();
+
+  setTimeout(() => {
+    if (gameOver) return;
+
+    const move = failedAttempts < 2
+      ? getBestBotMove()
+      : getEasyBotMove();
+
+    if (move !== -1) boardState[move] = BOT;
+
+    botThinking = false;
+    renderBoard();
+
+    const result = getWinner(boardState);
+    if (result) finishGame(result);
+  }, 450);
+}
+
+// ===================================
+// PLAYER TURN
+// ===================================
+
+cells.forEach(cell => {
+  cell.addEventListener("click", () => {
+    const index = Number(cell.dataset.index);
+
+    if (gameOver || botThinking || boardState[index]) return;
+
+    boardState[index] = PLAYER;
+    renderBoard();
+
+    const result = getWinner(boardState);
+
+    if (result) {
+      finishGame(result);
+      return;
+    }
+
+    botTurn();
+  });
+});
+
+restartGame.addEventListener("click", startNewGame);
 
 // ===================================
 // START WEBSITE
 // ===================================
 
 show(0);
-
 </script>
 
 </body>
