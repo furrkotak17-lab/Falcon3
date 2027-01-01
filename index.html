@@ -173,10 +173,25 @@ body {
   background: #fffaf7;
   color: #c2185b;
   font: 1.5rem/1.6 "Comic Sans MS", "Chalkboard SE", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
 }
 
 #yay[hidden] {
   display: none;
+}
+
+#finalSurprise {
+  margin-top: 10px;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 30px;
+  background: #e9507f;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
 }
 
 .pop {
@@ -190,11 +205,7 @@ body {
   }
 }
 
-nav {
-  display: none;
-}
-
-/* VALENTINE HEART BURST */
+/* HEART BURST */
 
 .heart-burst {
   position: absolute;
@@ -231,25 +242,53 @@ nav {
   }
 }
 
+/* FINAL SURPRISE PAGE */
+
+.final {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 9999;
+  background: #ffebf4;
+  color: #b0104f;
+  transform: none;
+  transition: none;
+  visibility: visible;
+  transform-origin: center;
+  backface-visibility: visible;
+}
+
+.final.visible {
+  display: flex;
+  animation: surprisePop .4s ease-out;
+}
+
+@keyframes surprisePop {
+  from {
+    opacity: 0;
+    transform: scale(.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+nav {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page {
     transition: none;
   }
-}
-#finalSurprise {
-  margin-top: 20px;
-  padding: 14px 22px;
-  border: none;
-  border-radius: 30px;
-  background: #e9507f;
-  color: white;
-  font-size: 17px;
-}
 
-.final {
-  background: #ffebf4;
-  color: #b0104f;
-  font: 1.5rem "Dancing Script", cursive;
+  .final.visible {
+    animation: none;
+  }
 }
 </style>
 </head>
@@ -271,7 +310,7 @@ nav {
 
   <!-- PAGE 4 -->
   <section class="page chalo">
-    <p>Chalo babu ek question puchti hu bilkul sahi sahi answer dena smjaa😡</p>
+    <p>Chalo babu ek question puchti hu bilkul sahi sahi answer dena smjaa😡🫰🏻</p>
     <button id="pakka">haa babu pkka</button>
   </section>
 
@@ -284,23 +323,23 @@ nav {
     </div>
 
     <div id="yay" hidden>
-  Yeeyyy! I love you so much 🥹🫶🏻
+      Yeeyyy! I love you so much 🥹🫶🏻
 
-  <button id="finalSurprise">
-    Time to see my final surprise 💝
-  </button>
-</div>
+      <button id="finalSurprise">
+        Time to see my final surprise 💝
+      </button>
+    </div>
 
   </section>
-  <!-- PAGE 6 -->
-<section class="page final">
-  <h1>One last surprise for you ❤️</h1>
-  <p>Your surprise goes here 🥹💕</p>
-</section>
 
+  <!-- HEART BURST -->
   <div class="heart-burst" id="heartBurst"></div>
 
 </main>
+
+<!-- PAGE 6: OUTSIDE THE BOOK, BLANK FOR NOW -->
+<section class="final" id="finalPage">
+</section>
 
 <nav hidden>
   <button id="back">Back</button>
@@ -325,6 +364,10 @@ let current = 0;
 let startX = 0;
 let dragging = null;
 
+// Once the Valentine page is reached,
+// previous-page navigation is locked.
+let backLocked = false;
+
 function playVideo() {
   if (pages[current].contains(video)) {
     video.muted = false;
@@ -341,7 +384,16 @@ function playVideo() {
 }
 
 function show(n) {
+
+  // Never allow going backwards after Valentine page
+  if (backLocked && n < current) return;
+
   current = Math.max(0, Math.min(n, pages.length - 1));
+
+  // Lock backwards navigation upon entering Page 5
+  if (current === 4) {
+    backLocked = true;
+  }
 
   pages.forEach((page, i) => {
     page.style.zIndex = pages.length - i;
@@ -350,7 +402,7 @@ function show(n) {
 
   playVideo();
 
-  back.disabled = current === 0;
+  back.disabled = current === 0 || backLocked;
   next.disabled = current === pages.length - 1;
 
   document.getElementById("count").textContent =
@@ -366,11 +418,19 @@ next.onclick = () => show(current + 1);
 // ===================================
 
 book.addEventListener("pointerdown", e => {
+
+  // No swiping on buttons
+  if (e.target.closest("button")) return;
+
+  // No swiping at all on Valentine question page
+  if (backLocked) return;
+
   startX = e.clientX;
   book.setPointerCapture(e.pointerId);
 });
 
 book.addEventListener("pointermove", e => {
+
   if (!book.hasPointerCapture(e.pointerId)) return;
 
   const dx = e.clientX - startX;
@@ -389,6 +449,7 @@ book.addEventListener("pointermove", e => {
 });
 
 function release(e) {
+
   if (dragging) {
     dragging.style.transition = "";
     dragging.style.transform = "";
@@ -398,6 +459,9 @@ function release(e) {
   const dx = e.clientX - startX;
 
   if (e.type !== "pointerup") return;
+
+  // Lock previous-page swiping on Valentine page
+  if (backLocked) return;
 
   if (dx < -45 && pages[current].classList.contains("chalo")) return;
 
@@ -414,8 +478,14 @@ book.addEventListener("pointercancel", release);
 book.addEventListener("dragstart", e => e.preventDefault());
 
 document.addEventListener("keydown", e => {
-  if (e.key === "ArrowRight") show(current + 1);
-  if (e.key === "ArrowLeft") show(current - 1);
+
+  if (e.key === "ArrowRight") {
+    show(current + 1);
+  }
+
+  if (e.key === "ArrowLeft" && !backLocked) {
+    show(current - 1);
+  }
 });
 
 
@@ -432,6 +502,7 @@ const ask = document.querySelector(".ask");
 });
 
 pakka.addEventListener("click", () => {
+
   chalo.style.transition = "none";
 
   ask.classList.add("pop");
@@ -485,7 +556,7 @@ function celebrate() {
     "💝", "🥰", "💞", "🩷"
   ];
 
-  // ONLY ONE BURST WITH 60 EMOJIS
+  // ONE BURST WITH 60 EMOJIS
 
   for (let i = 0; i < 60; i++) {
 
@@ -525,8 +596,6 @@ no.addEventListener("pointerdown", e => {
   e.preventDefault();
   e.stopPropagation();
 
-  // AFTER FIVE TOUCHES, NO TRIGGERS YES
-
   if (taps >= 5) {
     celebrate();
     return;
@@ -564,8 +633,6 @@ no.addEventListener("pointerdown", e => {
     yes.style.height = "100%";
     yes.style.borderRadius = "0";
     yes.style.zIndex = "5";
-
-    // NO CAN NOW OVERLAP YES
 
     no.style.position = "absolute";
     no.style.transform = "none";
@@ -632,14 +699,34 @@ yes.addEventListener("click", e => {
 
 
 // ===================================
-// INITIAL PAGE
-// ===================================
 // FINAL SURPRISE BUTTON
+// ===================================
 
-document.getElementById("finalSurprise").addEventListener("click", e => {
+const finalSurprise = document.getElementById("finalSurprise");
+const finalPage = document.getElementById("finalPage");
+
+finalSurprise.addEventListener("pointerdown", e => {
   e.stopPropagation();
-  show(5);
 });
+
+finalSurprise.addEventListener("click", e => {
+
+  e.preventDefault();
+  e.stopPropagation();
+
+  // Hide the book completely
+  book.style.display = "none";
+
+  // Show the blank final page with pop animation
+  finalPage.classList.add("visible");
+
+});
+
+
+// ===================================
+// START WEBSITE
+// ===================================
+
 show(0);
 
 </script>
