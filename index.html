@@ -245,11 +245,25 @@ function celebrate() {
   }
 }
 
+// After the last message, No jumps anywhere on the screen
+function runAway() {
+  const page = no.closest(".page");
+  const maxX = Math.max(0, page.clientWidth - no.offsetWidth - 20);
+  const maxY = Math.max(0, page.clientHeight - no.offsetHeight - 20);
+  const oldX = parseFloat(no.style.left), oldY = parseFloat(no.style.top);
+  let x, y, tries = 0;
+  do {
+    x = 10 + Math.random() * maxX;
+    y = 10 + Math.random() * maxY;
+  } while (Math.hypot(x - oldX, y - oldY) < 150 && ++tries < 30); // not too close to the last spot
+  Object.assign(no.style, { left: x + "px", top: y + "px" });
+}
+
 no.addEventListener("pointerdown", e => {
   e.preventDefault();
   e.stopPropagation();
   lastTap = e.timeStamp;
-  if (taps >= 5) { celebrate(); return; }
+  if (taps >= 5) { runAway(); return; }
   taps++;
   const page = no.closest(".page");
   const W = page.clientWidth, H = page.clientHeight;
