@@ -56,9 +56,61 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){.page{transition:none}.overlay-page.visible,.game-result.visible{animation:none}}
 .board{gap:0;border-radius:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Cpath d='M101 24Q95 90 101 150T99 276M200 24Q206 90 199 150T201 276M24 101Q90 95 150 101T276 99M24 200Q90 206 150 199T276 201' fill='none' stroke='%23e5588a' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat #fffafc}
 .cell{border:0;background:transparent;box-shadow:none}
+#letterPage{align-items:center;justify-content:center;padding:max(6px,env(safe-area-inset-top)) 6px max(6px,env(safe-area-inset-bottom));background:url("bg.jpg") center top/300px auto repeat}
+#letterPage img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(160,30,90,.25))}
 </style>
 </head>
 <body>
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<div id="lock">
+  <style>
+  #lock{transition:transform .8s ease-in-out;position:fixed;inset:0;z-index:20000;display:flex;align-items:center;justify-content:center;padding:20px;background:url("bg.jpg") center top/475px auto repeat}
+  #lock .card{width:min(100%,380px);background:#fff;border-radius:28px;padding:42px 18px 36px;text-align:center;color:#c65078;font-family:Georgia,serif}
+  #lock h2{font:700 clamp(25px,8vw,36px) "Dancing Script",cursive;white-space:nowrap;margin-top:22px}
+  #lock p{font-size:clamp(10px,3.2vw,13px);margin:22px 0 14px;color:#d96088}
+  #lock .boxes{margin-top:26px;position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  #lock .boxes span{height:54px;border:2px solid #f09ab5;border-radius:11px;display:grid;place-items:center;font-size:24px}
+  #lock .boxes:focus-within span.on{box-shadow:0 0 0 3px #fbd3de}
+  #lock input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+  #lock .msg{min-height:20px;margin:14px 0 8px}
+  </style>
+  <div class="card">
+    <svg width="52" height="62" viewBox="0 0 52 62" aria-hidden="true"><path d="M13 30V18a13 13 0 0 1 26 0v12" fill="none" stroke="#f58aa6" stroke-width="5"/><rect x="2" y="24" width="48" height="36" rx="7" fill="#f281a0"/><path d="M26 50C10 40 20 29 26 37C32 29 42 40 26 50Z" fill="#fff"/></svg>
+    <h2>Our Special Date <span style="color:#f46f93">♥</span></h2>
+    <div class="boxes">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <input id="pass" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Six digit secret code">
+    </div>
+    <p class="msg" role="status"></p>
+  </div>
+</div>
+<script>
+(() => {
+  const CODE = "250625";
+  const lock = document.getElementById("lock");
+  const input = document.getElementById("pass");
+  const boxes = lock.querySelectorAll(".boxes span");
+  const msg = lock.querySelector(".msg");
+  function draw() {
+    boxes.forEach((box, i) => {
+      box.textContent = input.value[i] ? "♥" : "";
+      box.classList.toggle("on", i === input.value.length);
+    });
+  }
+  input.addEventListener("input", () => {
+    input.value = input.value.replace(/\D/g, "").slice(0, 6);
+    msg.textContent = "";
+    draw();
+    if (input.value.length < 6) return;
+    if (input.value === CODE) { input.blur(); draw(); document.getElementById("music").play().catch(() => {}); lock.style.transform = "translateY(-100%)"; setTimeout(() => lock.remove(), 900); return; }
+    msg.textContent = "tujhe ye tk yaad nhi maaru tujhe?😡";
+    input.value = "";
+    draw();
+  });
+  draw();
+})();
+</script>
+
 <main class="book" id="book">
   <section class="page cover" aria-label="Our photo"></section>
   <section class="page second" aria-label="I love you note"></section>
@@ -97,7 +149,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
   </div>
 </section>
 <div class="game-result" id="gameResult"><div class="result-message" id="resultMessage"></div></div>
-<section class="overlay-page" id="letterPage"></section>
+<section class="overlay-page" id="letterPage"><img src="letter.jpg" alt="My letter for you"></section>
 
 <script>
 const pages = [...document.querySelectorAll("#book > .page")];
@@ -107,8 +159,8 @@ let current = 0, startX = 0, dragging = null, backLocked = false;
 
 function playVideo() {
   if (pages[current].contains(video)) {
-    video.muted = false;
-    video.play().catch(() => { video.muted = true; video.play().catch(() => {}); });
+    video.muted = true;
+    video.play().catch(() => {});
   } else {
     video.pause();
     video.currentTime = 0;
