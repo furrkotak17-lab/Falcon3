@@ -125,7 +125,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
       <button id="no">No</button>
     </div>
     <div id="yay" hidden>Yeeyyy!! I love you so much 🥹🫶🏻
-      <button id="finalSurprise">Time to see my final surprise 💝</button>
+      <button id="finalSurprise">Time to see your final surprise 💝</button>
     </div>
   </section>
   <div class="heart-burst" id="heartBurst"></div>
@@ -133,7 +133,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 
 <section class="overlay-page" id="gamePage">
   <div class="game-content">
-    <div class="game-intro">Hehe itni jldi surprise nhi milne vala<br>Uske liye mere coding se tic tac toe jeetna pdega😌</div>
+    <div class="game-intro">Hehe itni jldi surprise nhi milne vala<br>Uske liye meri coding ke tic tac toe jeetna pdega😌</div>
     <div class="board" id="board">
       <button class="cell" data-index="0" aria-label="Cell 1"></button>
       <button class="cell" data-index="1" aria-label="Cell 2"></button>
@@ -222,7 +222,7 @@ pakka.addEventListener("click", () => {
 
 const yes = document.getElementById("yes");
 const no = document.getElementById("no");
-let taps = 0, finished = false;
+let taps = 0, finished = false, lastTap = -1000;
 const messages = ["heinn🥺", "schmee💔", "babu sochle😡", "pit dungi ab😡", "tu merse pyar hi nhi krta😭"];
 
 function celebrate() {
@@ -248,6 +248,8 @@ function celebrate() {
 no.addEventListener("pointerdown", e => {
   e.preventDefault();
   e.stopPropagation();
+  if (e.timeStamp - lastTap < 600) return;
+  lastTap = e.timeStamp;
   if (taps >= 5) { celebrate(); return; }
   taps++;
   const page = no.closest(".page");
@@ -255,7 +257,7 @@ no.addEventListener("pointerdown", e => {
   no.textContent = messages[taps - 1];
   const progress = taps / 5;
   const yesWidth = 220 + (W - 220) * progress;
-  const yesHeight = 64 + (H - 64) * progress;
+  const yesHeight = taps < 5 ? 64 + (H - 264) * taps / 4 : H;
   Object.assign(yes.style, { width: yesWidth + "px", height: yesHeight + "px", top: "50%", fontSize: (1.2 + progress * 1.8) + "rem" });
   if (taps === 5) {
     Object.assign(yes.style, { position: "absolute", left: "0", top: "0", transform: "none", width: "100%", height: "100%", borderRadius: "0", zIndex: "5" });
@@ -265,16 +267,10 @@ no.addEventListener("pointerdown", e => {
     return;
   }
   const noW = no.offsetWidth, noH = no.offsetHeight;
-  const yesLeft = (W - yesWidth) / 2, yesTop = (H - yesHeight) / 2;
-  for (let i = 0; i < 500; i++) {
-    const x = Math.random() * Math.max(0, W - noW);
-    const y = Math.random() * Math.max(0, H - noH);
-    const overlap = x < yesLeft + yesWidth && x + noW > yesLeft && y < yesTop + yesHeight && y + noH > yesTop;
-    if (!overlap) {
-      Object.assign(no.style, { transform: "none", left: x + "px", top: y + "px" });
-      break;
-    }
-  }
+  const band = (H - yesHeight) / 2;
+  const x = Math.random() * Math.max(0, W - noW);
+  const y = (taps % 2 ? H - band : 0) + Math.max(0, band - noH) / 2;
+  Object.assign(no.style, { transition: "none", transform: "none", left: x + "px", top: y + "px" });
 });
 yes.addEventListener("pointerdown", e => e.stopPropagation());
 yes.addEventListener("click", e => { e.stopPropagation(); celebrate(); });
@@ -296,6 +292,12 @@ const gameResult = document.getElementById("gameResult");
 const resultMessage = document.getElementById("resultMessage");
 const letterPage = document.getElementById("letterPage");
 const PLAYER = "X", BOT = "O";
+const preloaded = ["swords.png", "heart.png"].map(src => {
+  const img = new Image();
+  img.src = src;
+  img.decode().catch(() => {});
+  return img;
+});
 const winningLines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 let boardState = Array(9).fill("");
 let gameOver = false, botThinking = false, failedAttempts = 0, botTimer;
@@ -308,9 +310,9 @@ function getWinner(state) {
 }
 function renderBoard() {
   cells.forEach((cell, index) => {
-    cell.innerHTML = "";
     const mark = boardState[index];
-    if (mark) {
+    if (!mark) cell.innerHTML = "";
+    else if (!cell.firstChild) {
       const img = document.createElement("img");
       img.onerror = () => { cell.textContent = mark === PLAYER ? "⚔️" : "💗"; };
       img.src = mark === PLAYER ? "swords.png" : "heart.png";
