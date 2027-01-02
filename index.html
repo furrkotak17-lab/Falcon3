@@ -1,484 +1,87 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Our Little Story ❤️</title>
-
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap">
-
 <style>
-:root {
-  --pink: #f8c9d7;
-  --paper: #fde4ec;
-  --ink: #6b2440;
-  color-scheme: light;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html, body {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-body {
-  background: var(--pink);
-  color: var(--ink);
-  font-family: Georgia, serif;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-button {
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.book {
-  flex: 1;
-  width: 100%;
-  height: 100%;
-  position: relative;
-  perspective: 1600px;
-  touch-action: pan-y;
-  overflow: hidden;
-}
-
-.page {
-  position: absolute;
-  inset: 0;
-  background: var(--paper);
-  padding: 24px;
-  box-shadow: 0 0 30px rgba(107, 36, 64, .2);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 16px;
-  text-align: center;
-  transform-origin: left center;
-  backface-visibility: hidden;
-  transition: transform .7s ease, visibility .7s;
-}
-
-.page.turned {
-  transform: rotateY(-120deg);
-  visibility: hidden;
-}
-
-.cover {
-  background: var(--pink) url("page1.jpg") center / cover no-repeat;
-}
-
-.second {
-  background: var(--paper) url("page2.jpg") center / cover no-repeat;
-}
-
-.video {
-  background: #fde4ec;
-  padding: 0;
-}
-
-.video video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  pointer-events: none;
-}
-
-.chalo {
-  background: #ffebf4 url("page4.jpg") center / cover;
-  color: #b0104f;
-  gap: 36px;
-}
-
-.chalo p {
-  font: 1.25rem/1.7 "Comic Sans MS", "Chalkboard SE", sans-serif;
-  max-width: 300px;
-  padding: 22px 18px;
-  background: rgba(255,250,247,.92);
-  border: 2px dashed #f29ab8;
-  border-radius: 28px;
-}
-
-#pakka {
-  font: 700 1.5rem "Dancing Script", cursive;
-  color: white;
-  background: #e9507f;
-  padding: 10px 30px;
-  border: none;
-  border-radius: 30px;
-}
-
-.ask {
-  background: #ffecf3 url("page5.jpg") top center / cover no-repeat;
-  padding: 0;
-}
-
-.choices {
-  position: static;
-}
-
-.choices button {
-  font: 1.2rem "Comic Sans MS", "Chalkboard SE", sans-serif;
-  border: 0;
-  border-radius: 40px;
-  padding: .6em 1.3em;
-  background: #e8185a;
-  color: white;
-}
-
-.choices #yes,
-.choices #no {
-  position: absolute;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.choices #yes {
-  top: 52%;
-  z-index: 1;
-  width: 220px;
-  height: 64px;
-  padding: 0;
-  transition: width .3s, height .3s, font-size .3s, border-radius .3s;
-}
-
-.choices #no {
-  top: 62%;
-  z-index: 2;
-  width: max-content;
-  max-width: 80%;
-  background: white;
-  color: #b0104f;
-  border: 2px solid #f29ab8;
-  font-size: 1.1rem;
-  transition: left .15s, top .15s;
-}
-
-#yay {
-  position: absolute;
-  z-index: 20;
-  top: 47%;
-  left: 24px;
-  right: 24px;
-  padding: 24px;
-  text-align: center;
-  border-radius: 24px;
-  background: #fffaf7;
-  color: #c2185b;
-  font: 1.5rem/1.6 "Comic Sans MS", "Chalkboard SE", sans-serif;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-}
-
-#yay[hidden] {
-  display: none;
-}
-
-#finalSurprise {
-  margin-top: 10px;
-  padding: 14px 22px;
-  border: none;
-  border-radius: 30px;
-  background: #e9507f;
-  color: white;
-  font-size: 17px;
-  cursor: pointer;
-}
-
-.pop {
-  animation: pop .5s ease-out;
-}
-
-@keyframes pop {
-  from { transform: scale(.6); opacity: 0; }
-}
-
-/* HEART BURST */
-
-.heart-burst {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 30;
-}
-
-.burst-piece {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  font-size: 25px;
-  animation: burst 1.8s ease-out forwards;
-  pointer-events: none;
-}
-
-@keyframes burst {
-  0% {
-    transform: translate(-50%, -50%) scale(.3) rotate(0deg);
-    opacity: 1;
-  }
-  100% {
-    transform: translate(
-      calc(-50% + var(--x)),
-      calc(-50% + var(--y))
-    ) scale(1.5) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-/* GAME AND LETTER SCREENS */
-
-.overlay-page {
-  display: none;
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  height: 100dvh;
-  z-index: 9999;
-  overflow: hidden;
-}
-
-.overlay-page.visible {
-  display: flex;
-  animation: surprisePop .4s ease-out;
-}
-
-@keyframes surprisePop {
-  from { opacity: 0; transform: scale(.94); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-/* TIC TAC TOE */
-
-#gamePage {
-  background: #ffe5ef;
-  color: #9c2451;
-  align-items: center;
-  justify-content: center;
-  padding: max(8px, env(safe-area-inset-top)) 12px
-           max(8px, env(safe-area-inset-bottom));
-  font-family: "Comic Sans MS", "Chalkboard SE", sans-serif;
-}
-
-.game-content {
-  width: min(100%, 390px);
-  height: 100%;
-  max-height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-evenly;
-  gap: clamp(5px, 1.5dvh, 12px);
-  overflow: hidden;
-}
-
-/* ONLY THE INTRO BOX REMAINS */
-
-.game-intro {
-  width: 100%;
-  padding: 12px 14px;
-  background: #fff7fa;
-  border: 2px dashed #e88eae;
-  border-radius: 18px;
-  color: #a52d59;
-  font-size: clamp(15px, 4vw, 18px);
-  line-height: 1.5;
-  text-align: center;
-  flex-shrink: 0;
-}
-
-/* BIGGER BOARD */
-
-.board {
-  width: min(82vw, 43dvh, 340px);
-  aspect-ratio: 1;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(3, 1fr);
-  gap: 8px;
-  flex-shrink: 1;
-  min-height: 0;
-}
-
-.cell {
-  border: 2px solid #ef9ab8;
-  border-radius: 17px;
-  background: #ffc9dc;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-width: 0;
-  min-height: 0;
-  padding: 8px;
-  box-shadow: 0 3px 6px rgba(155, 32, 82, .12);
-}
-
-.cell img {
-  width: 85%;
-  height: 85%;
-  object-fit: contain;
-  pointer-events: none;
-}
-
-.cell:disabled {
-  cursor: default;
-}
-
-.restart-btn {
-  background: #c2185b;
-  color: white;
-  border: none;
-  border-radius: 30px;
-  padding: 12px 28px;
-  font-size: 16px;
-  font-weight: bold;
-  box-shadow: 0 4px 10px rgba(145, 20, 73, .2);
-  flex-shrink: 0;
-}
-
-.restart-btn:active {
-  transform: scale(.96);
-}
-
-/* RESULT POPUP */
-
-.game-result {
-  position: fixed;
-  inset: 0;
-  z-index: 10001;
-  background: rgba(255, 220, 234, .96);
-  display: none;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-.game-result.visible {
-  display: flex;
-  animation: resultPop .35s ease-out;
-}
-
-.result-message {
-  background: #fff8fb;
-  color: #c2185b;
-  border: 3px solid #f19cba;
-  border-radius: 25px;
-  padding: 25px 20px;
-  width: min(100%, 340px);
-  font: bold clamp(23px, 6vw, 30px) "Comic Sans MS", sans-serif;
-  box-shadow: 0 8px 25px rgba(145, 20, 73, .2);
-  text-align: center;
-}
-
-@keyframes resultPop {
-  from { opacity: 0; transform: scale(.65); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-/* BLANK LETTER PAGE */
-
-#letterPage {
-  background: #ffebf4;
-  z-index: 10002;
-}
-
-/* SMALL SCREEN ADJUSTMENTS */
-
-@media (max-height: 650px) {
-  .game-content {
-    gap: 5px;
-  }
-
-  .game-intro {
-    padding: 8px 10px;
-    font-size: 14px;
-  }
-
-  .board {
-    width: min(75vw, 39dvh, 280px);
-    gap: 5px;
-  }
-
-  .cell {
-    border-radius: 12px;
-  }
-
-  .restart-btn {
-    padding: 9px 22px;
-    font-size: 14px;
-  }
-}
-
-nav {
-  display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page { transition: none; }
-  .overlay-page.visible,
-  .game-result.visible { animation: none; }
-}
+:root{--pink:#f8c9d7;--paper:#fde4ec;--ink:#6b2440;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:var(--pink);color:var(--ink);font-family:Georgia,serif;display:flex;flex-direction:column;align-items:center}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.book{flex:1;width:100%;height:100%;position:relative;perspective:1600px;touch-action:pan-y;overflow:hidden}
+.page{position:absolute;inset:0;background:var(--paper);padding:24px;box-shadow:0 0 30px rgba(107,36,64,.2);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;text-align:center;transform-origin:left center;backface-visibility:hidden;transition:transform .7s ease,visibility .7s}
+.page.turned{transform:rotateY(-120deg);visibility:hidden}
+.cover{background:var(--pink) url("page1.jpg") center/cover no-repeat}
+.second{background:var(--paper) url("page2.jpg") center/cover no-repeat}
+.video{background:#fde4ec;padding:0}
+.video video{width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
+.chalo{background:#ffebf4 url("page4.jpg") center/cover;color:#b0104f;gap:36px}
+.chalo p{font:1.25rem/1.7 "Comic Sans MS","Chalkboard SE",sans-serif;max-width:300px;padding:22px 18px;background:rgba(255,250,247,.92);border:2px dashed #f29ab8;border-radius:28px}
+#pakka{font:700 1.5rem "Dancing Script",cursive;color:white;background:#e9507f;padding:10px 30px;border:none;border-radius:30px}
+.ask{background:#ffecf3 url("page5.jpg") top center/cover no-repeat;padding:0}
+.choices{position:static}
+.choices button{font:1.2rem "Comic Sans MS","Chalkboard SE",sans-serif;border:0;border-radius:40px;padding:.6em 1.3em;background:#e8185a;color:white}
+.choices #yes,.choices #no{position:absolute;left:50%;transform:translate(-50%,-50%)}
+.choices #yes{top:52%;z-index:1;width:220px;height:64px;padding:0;transition:width .3s,height .3s,font-size .3s,border-radius .3s}
+.choices #no{top:62%;z-index:2;width:max-content;max-width:80%;background:white;color:#b0104f;border:2px solid #f29ab8;font-size:1.1rem;transition:left .15s,top .15s}
+#yay{position:absolute;z-index:20;top:47%;left:24px;right:24px;padding:24px;text-align:center;border-radius:24px;background:#fffaf7;color:#c2185b;font:1.5rem/1.6 "Comic Sans MS","Chalkboard SE",sans-serif;display:flex;flex-direction:column;align-items:center;gap:16px}
+#yay[hidden]{display:none}
+#finalSurprise{margin-top:10px;padding:14px 22px;border:none;border-radius:30px;background:#e9507f;color:white;font-size:17px}
+.pop{animation:pop .5s ease-out}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.heart-burst{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:30}
+.burst-piece{position:absolute;left:50%;top:50%;font-size:25px;animation:burst 1.8s ease-out forwards}
+@keyframes burst{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.5) rotate(360deg);opacity:0}}
+.overlay-page{display:none;position:fixed;inset:0;width:100%;height:100%;height:100dvh;z-index:9999;overflow:hidden}
+.overlay-page.visible{display:flex;animation:surprisePop .4s ease-out}
+@keyframes surprisePop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+#gamePage{background:#ffe5ef;color:#9c2451;align-items:center;justify-content:center;padding:max(8px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom));font-family:"Comic Sans MS","Chalkboard SE",sans-serif}
+.game-content{width:min(100%,390px);height:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:clamp(5px,1.5dvh,12px);overflow:hidden}
+.game-intro{width:100%;padding:12px 14px;background:#fff7fa;border:2px dashed #e88eae;border-radius:18px;color:#a52d59;font-size:clamp(15px,4vw,18px);line-height:1.5;text-align:center;flex-shrink:0}
+.board{width:min(82vw,43dvh,340px);aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:8px;flex-shrink:1;min-height:0}
+.cell{border:2px solid #ef9ab8;border-radius:17px;background:#ffc9dc;display:flex;justify-content:center;align-items:center;min-width:0;min-height:0;padding:8px;box-shadow:0 3px 6px rgba(155,32,82,.12);font-size:40px}
+.cell img{width:85%;height:85%;object-fit:contain;pointer-events:none}
+.cell:disabled{cursor:default}
+.restart-btn{background:#c2185b;color:white;border:none;border-radius:30px;padding:12px 28px;font-size:16px;font-weight:bold;box-shadow:0 4px 10px rgba(145,20,73,.2);flex-shrink:0}
+.restart-btn:active{transform:scale(.96)}
+.game-result{position:fixed;inset:0;z-index:10001;background:rgba(255,220,234,.96);display:none;justify-content:center;align-items:center;padding:20px}
+.game-result.visible{display:flex;animation:resultPop .35s ease-out}
+.result-message{background:#fff8fb;color:#c2185b;border:3px solid #f19cba;border-radius:25px;padding:25px 20px;width:min(100%,340px);font:bold clamp(23px,6vw,30px) "Comic Sans MS",sans-serif;box-shadow:0 8px 25px rgba(145,20,73,.2);text-align:center}
+@keyframes resultPop{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
+#letterPage{background:#ffebf4;z-index:10002}
+@media (max-height:650px){.game-content{gap:5px}.game-intro{padding:8px 10px;font-size:14px}.board{width:min(75vw,39dvh,280px);gap:5px}.cell{border-radius:12px}.restart-btn{padding:9px 22px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.page{transition:none}.overlay-page.visible,.game-result.visible{animation:none}}
+.board{gap:0;border-radius:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Cpath d='M101 24Q95 90 101 150T99 276M200 24Q206 90 199 150T201 276M24 101Q90 95 150 101T276 99M24 200Q90 206 150 199T276 201' fill='none' stroke='%23e5588a' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat #fffafc}
+.cell{border:0;background:transparent;box-shadow:none}
 </style>
 </head>
-
 <body>
-
 <main class="book" id="book">
-
   <section class="page cover" aria-label="Our photo"></section>
-
   <section class="page second" aria-label="I love you note"></section>
-
-  <section class="page video">
-    <video src="page3.mp4" loop playsinline preload="auto"></video>
-  </section>
-
+  <section class="page video"><video src="page3.mp4" loop playsinline preload="auto"></video></section>
   <section class="page chalo">
     <p>Chalo babu ek question puchti hu ekdm sahi sahi answer dena smjaa😡🫰🏻</p>
     <button id="pakka">haa babu pkka</button>
   </section>
-
   <section class="page ask">
     <div class="choices">
       <button id="yes">Yes ofcourse💖</button>
       <button id="no">No</button>
     </div>
-
-    <div id="yay" hidden>
-      Yeeyyy!! I love you so much 🥹🫶🏻
-      <button id="finalSurprise">
-        Time to see my final surprise 💝
-      </button>
+    <div id="yay" hidden>Yeeyyy!! I love you so much 🥹🫶🏻
+      <button id="finalSurprise">Time to see my final surprise 💝</button>
     </div>
   </section>
-
   <div class="heart-burst" id="heartBurst"></div>
 </main>
 
-<!-- TIC TAC TOE PAGE -->
-
 <section class="overlay-page" id="gamePage">
   <div class="game-content">
-
-    <div class="game-intro">
-      Hehe itni jldi surprise nhi milne vala<br>
-      Uske liye mere coding se tic tac toe jeetna pdega😌
-    </div>
-
+    <div class="game-intro">Hehe itni jldi surprise nhi milne vala<br>Uske liye mere coding se tic tac toe jeetna pdega😌</div>
     <div class="board" id="board">
       <button class="cell" data-index="0" aria-label="Cell 1"></button>
       <button class="cell" data-index="1" aria-label="Cell 2"></button>
@@ -490,576 +93,281 @@ nav {
       <button class="cell" data-index="7" aria-label="Cell 8"></button>
       <button class="cell" data-index="8" aria-label="Cell 9"></button>
     </div>
-
-    <button class="restart-btn" id="restartGame">
-      Restart game ↻
-    </button>
-
+    <button class="restart-btn" id="restartGame">Restart game ↻</button>
   </div>
 </section>
-
-<div class="game-result" id="gameResult">
-  <div class="result-message" id="resultMessage"></div>
-</div>
-
-<!-- BLANK LETTER PAGE -->
-
+<div class="game-result" id="gameResult"><div class="result-message" id="resultMessage"></div></div>
 <section class="overlay-page" id="letterPage"></section>
 
-<nav hidden>
-  <button id="back">Back</button>
-  <span id="count"></span>
-  <button id="next">Next</button>
-</nav>
-
 <script>
-// ===================================
-// PAGE TURNING
-// ===================================
-
 const pages = [...document.querySelectorAll("#book > .page")];
 const book = document.getElementById("book");
 const video = document.querySelector("video");
-
-const back = document.getElementById("back");
-const next = document.getElementById("next");
-
-let current = 0;
-let startX = 0;
-let dragging = null;
-let backLocked = false;
+let current = 0, startX = 0, dragging = null, backLocked = false;
 
 function playVideo() {
   if (pages[current].contains(video)) {
     video.muted = false;
-    video.play().catch(() => {
-      video.muted = true;
-      video.play().catch(() => {});
-    });
+    video.play().catch(() => { video.muted = true; video.play().catch(() => {}); });
   } else {
     video.pause();
     video.currentTime = 0;
   }
 }
-
 function show(n) {
   if (backLocked && n < current) return;
-
   current = Math.max(0, Math.min(n, pages.length - 1));
-
   if (current === 4) backLocked = true;
-
   pages.forEach((page, i) => {
     page.style.zIndex = pages.length - i;
     page.classList.toggle("turned", i < current);
   });
-
   playVideo();
-
-  back.disabled = current === 0 || backLocked;
-  next.disabled = current === pages.length - 1;
-
-  document.getElementById("count").textContent =
-    `${current + 1} / ${pages.length}`;
 }
-
-back.onclick = () => show(current - 1);
-next.onclick = () => show(current + 1);
-
-// ===================================
-// SWIPE ANIMATION
-// ===================================
-
 book.addEventListener("pointerdown", e => {
-  if (e.target.closest("button")) return;
-  if (backLocked) return;
-
+  if (e.target.closest("button") || backLocked) return;
   startX = e.clientX;
   book.setPointerCapture(e.pointerId);
 });
-
 book.addEventListener("pointermove", e => {
   if (!book.hasPointerCapture(e.pointerId)) return;
-
   const dx = e.clientX - startX;
-
-  if (
-    dx >= 0 ||
-    current === pages.length - 1 ||
-    pages[current].classList.contains("chalo")
-  ) return;
-
+  if (dx >= 0 || current === pages.length - 1 || pages[current].classList.contains("chalo")) return;
   dragging = pages[current];
   dragging.style.transition = "none";
-  dragging.style.transform =
-    `rotateY(${Math.max(-120, dx / book.clientWidth * 150)}deg)`;
+  dragging.style.transform = `rotateY(${Math.max(-120, dx / book.clientWidth * 150)}deg)`;
 });
-
 function release(e) {
   if (dragging) {
     dragging.style.transition = "";
     dragging.style.transform = "";
     dragging = null;
   }
-
   const dx = e.clientX - startX;
-  if (e.type !== "pointerup") return;
-  if (backLocked) return;
-
+  if (e.type !== "pointerup" || backLocked) return;
   if (dx < -45 && pages[current].classList.contains("chalo")) return;
-
-  if (Math.abs(dx) > 45) {
-    show(current + (dx < 0 ? 1 : -1));
-  } else {
-    playVideo();
-  }
+  if (Math.abs(dx) > 45) show(current + (dx < 0 ? 1 : -1));
+  else playVideo();
 }
-
 book.addEventListener("pointerup", release);
 book.addEventListener("pointercancel", release);
 book.addEventListener("dragstart", e => e.preventDefault());
-
 document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") show(current + 1);
   if (e.key === "ArrowLeft" && !backLocked) show(current - 1);
 });
 
-// ===================================
-// PAKKA BUTTON
-// ===================================
-
 const pakka = document.getElementById("pakka");
 const chalo = document.querySelector(".chalo");
 const ask = document.querySelector(".ask");
-
-["pointerdown", "pointerup"].forEach(event => {
-  pakka.addEventListener(event, e => e.stopPropagation());
-});
-
+["pointerdown", "pointerup"].forEach(ev => pakka.addEventListener(ev, e => e.stopPropagation()));
 pakka.addEventListener("click", () => {
   chalo.style.transition = "none";
   ask.classList.add("pop");
   show(current + 1);
-
-  setTimeout(() => {
-    chalo.style.transition = "";
-    ask.classList.remove("pop");
-  }, 600);
+  setTimeout(() => { chalo.style.transition = ""; ask.classList.remove("pop"); }, 600);
 });
-
-// ===================================
-// VALENTINE YES / NO GAME
-// ===================================
 
 const yes = document.getElementById("yes");
 const no = document.getElementById("no");
-
-let taps = 0;
-let finished = false;
-
-const messages = [
-  "heinn🥺",
-  "schmee💔",
-  "babu sochle😡",
-  "pit dungi ab😡",
-  "tu merse pyar hi nhi krta😭"
-];
-
-// ===================================
-// HEART BURST
-// ===================================
+let taps = 0, finished = false;
+const messages = ["heinn🥺", "schmee💔", "babu sochle😡", "pit dungi ab😡", "tu merse pyar hi nhi krta😭"];
 
 function celebrate() {
   if (finished) return;
   finished = true;
-
   document.querySelector(".choices").style.display = "none";
   document.getElementById("yay").hidden = false;
-
   const burst = document.getElementById("heartBurst");
-  const emojis = [
-    "💖", "💕", "💗", "❤️", "💘", "🌸",
-    "✨", "🎀", "💝", "🥰", "💞", "🩷"
-  ];
-
+  const emojis = ["💖","💕","💗","❤️","💘","🌸","✨","🎀","💝","🥰","💞","🩷"];
   for (let i = 0; i < 60; i++) {
     const piece = document.createElement("span");
     piece.className = "burst-piece";
-    piece.textContent =
-      emojis[Math.floor(Math.random() * emojis.length)];
-
+    piece.textContent = emojis[Math.floor(Math.random() * emojis.length)];
     const angle = Math.random() * Math.PI * 2;
     const distance = 100 + Math.random() * 300;
-
     piece.style.setProperty("--x", Math.cos(angle) * distance + "px");
     piece.style.setProperty("--y", Math.sin(angle) * distance + "px");
-
     burst.appendChild(piece);
     setTimeout(() => piece.remove(), 1900);
   }
 }
 
-// ===================================
-// NO BUTTON RUNS AWAY
-// ===================================
-
 no.addEventListener("pointerdown", e => {
   e.preventDefault();
   e.stopPropagation();
-
-  if (taps >= 5) {
-    celebrate();
-    return;
-  }
-
+  if (taps >= 5) { celebrate(); return; }
   taps++;
-
   const page = no.closest(".page");
-  const W = page.clientWidth;
-  const H = page.clientHeight;
-
+  const W = page.clientWidth, H = page.clientHeight;
   no.textContent = messages[taps - 1];
-
   const progress = taps / 5;
   const yesWidth = 220 + (W - 220) * progress;
   const yesHeight = 64 + (H - 64) * progress;
-
-  yes.style.width = yesWidth + "px";
-  yes.style.height = yesHeight + "px";
-  yes.style.top = "50%";
-  yes.style.fontSize = (1.2 + progress * 1.8) + "rem";
-
+  Object.assign(yes.style, { width: yesWidth + "px", height: yesHeight + "px", top: "50%", fontSize: (1.2 + progress * 1.8) + "rem" });
   if (taps === 5) {
-    yes.style.position = "absolute";
-    yes.style.left = "0";
-    yes.style.top = "0";
-    yes.style.transform = "none";
-    yes.style.width = "100%";
-    yes.style.height = "100%";
-    yes.style.borderRadius = "0";
-    yes.style.zIndex = "5";
-
-    no.style.position = "absolute";
-    no.style.transform = "none";
-    no.style.zIndex = "10";
-
-    no.style.left =
-      Math.random() * Math.max(0, W - no.offsetWidth) + "px";
-    no.style.top =
-      Math.random() * Math.max(0, H - no.offsetHeight) + "px";
-
+    Object.assign(yes.style, { position: "absolute", left: "0", top: "0", transform: "none", width: "100%", height: "100%", borderRadius: "0", zIndex: "5" });
+    Object.assign(no.style, { position: "absolute", transform: "none", zIndex: "10" });
+    no.style.left = Math.random() * Math.max(0, W - no.offsetWidth) + "px";
+    no.style.top = Math.random() * Math.max(0, H - no.offsetHeight) + "px";
     return;
   }
-
-  const noWidth = no.offsetWidth;
-  const noHeight = no.offsetHeight;
-  const yesLeft = (W - yesWidth) / 2;
-  const yesTop = (H - yesHeight) / 2;
-
-  let x, y;
-  let found = false;
-
+  const noW = no.offsetWidth, noH = no.offsetHeight;
+  const yesLeft = (W - yesWidth) / 2, yesTop = (H - yesHeight) / 2;
   for (let i = 0; i < 500; i++) {
-    x = Math.random() * Math.max(0, W - noWidth);
-    y = Math.random() * Math.max(0, H - noHeight);
-
-    const overlap =
-      x < yesLeft + yesWidth &&
-      x + noWidth > yesLeft &&
-      y < yesTop + yesHeight &&
-      y + noHeight > yesTop;
-
+    const x = Math.random() * Math.max(0, W - noW);
+    const y = Math.random() * Math.max(0, H - noH);
+    const overlap = x < yesLeft + yesWidth && x + noW > yesLeft && y < yesTop + yesHeight && y + noH > yesTop;
     if (!overlap) {
-      found = true;
+      Object.assign(no.style, { transform: "none", left: x + "px", top: y + "px" });
       break;
     }
   }
-
-  if (found) {
-    no.style.transform = "none";
-    no.style.left = x + "px";
-    no.style.top = y + "px";
-  }
 });
-
 yes.addEventListener("pointerdown", e => e.stopPropagation());
-
-yes.addEventListener("click", e => {
-  e.stopPropagation();
-  celebrate();
-});
-
-// ===================================
-// OPEN TIC TAC TOE
-// ===================================
+yes.addEventListener("click", e => { e.stopPropagation(); celebrate(); });
 
 const finalSurprise = document.getElementById("finalSurprise");
 const gamePage = document.getElementById("gamePage");
-
-finalSurprise.addEventListener("pointerdown", e => {
-  e.stopPropagation();
-});
-
+finalSurprise.addEventListener("pointerdown", e => e.stopPropagation());
 finalSurprise.addEventListener("click", e => {
   e.preventDefault();
   e.stopPropagation();
-
   book.style.display = "none";
   gamePage.classList.add("visible");
   startNewGame();
 });
-
-// ===================================
-// TIC TAC TOE GAME
-// ===================================
 
 const cells = [...document.querySelectorAll(".cell")];
 const restartGame = document.getElementById("restartGame");
 const gameResult = document.getElementById("gameResult");
 const resultMessage = document.getElementById("resultMessage");
 const letterPage = document.getElementById("letterPage");
-
-const PLAYER = "X";
-const BOT = "O";
-
-const swordsImage = "swords.png";
-const heartImage = "heart.png";
-
-const winningLines = [
-  [0, 1, 2], [3, 4, 5], [6, 7, 8],
-  [0, 3, 6], [1, 4, 7], [2, 5, 8],
-  [0, 4, 8], [2, 4, 6]
-];
-
+const PLAYER = "X", BOT = "O";
+const winningLines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 let boardState = Array(9).fill("");
-let gameOver = false;
-let botThinking = false;
-let failedAttempts = 0;
+let gameOver = false, botThinking = false, failedAttempts = 0, botTimer;
 
 function getWinner(state) {
-  for (const line of winningLines) {
-    const [a, b, c] = line;
-
-    if (
-      state[a] &&
-      state[a] === state[b] &&
-      state[a] === state[c]
-    ) return state[a];
+  for (const [a, b, c] of winningLines) {
+    if (state[a] && state[a] === state[b] && state[a] === state[c]) return state[a];
   }
-
   return state.every(Boolean) ? "draw" : null;
 }
-
 function renderBoard() {
   cells.forEach((cell, index) => {
     cell.innerHTML = "";
     const mark = boardState[index];
-
     if (mark) {
       const img = document.createElement("img");
-      img.src = mark === PLAYER ? swordsImage : heartImage;
-      img.alt = mark === PLAYER ? "Pink crossed swords" : "Pink heart";
+      img.onerror = () => { cell.textContent = mark === PLAYER ? "⚔️" : "💗"; };
+      img.src = mark === PLAYER ? "swords.png" : "heart.png";
+      img.alt = "";
       cell.appendChild(img);
     }
-
     cell.disabled = Boolean(mark) || gameOver || botThinking;
   });
 }
-
 function startNewGame() {
+  clearTimeout(botTimer);
   boardState = Array(9).fill("");
   gameOver = false;
   botThinking = false;
-
   gameResult.classList.remove("visible");
   renderBoard();
 }
-
 function finishGame(result) {
   gameOver = true;
   botThinking = false;
   renderBoard();
-
   if (result === PLAYER) {
     resultMessage.textContent = "jeet gya dayum🥹";
     gameResult.classList.add("visible");
-
     setTimeout(() => {
       gameResult.classList.remove("visible");
       gamePage.classList.remove("visible");
       letterPage.classList.add("visible");
     }, 2300);
-
     return;
   }
-
   failedAttempts++;
-
-  if (result === BOT) {
-    resultMessage.innerHTML =
-      'haar gya na mere aage😌<br><br><button class="restart-btn" id="tryAgain">Try Again 💗</button>';
-  } else {
-    resultMessage.innerHTML =
-      'Draw ho gya babu, phir se khelo 😌<br><br><button class="restart-btn" id="tryAgain">Try Again 💗</button>';
-  }
-
+  resultMessage.innerHTML = (result === BOT ? "haar gya na mere aage😌" : "Draw ho gya babu, phir se khelo 😌")
+    + '<br><br><button class="restart-btn" id="tryAgain">Try Again 💗</button>';
   gameResult.classList.add("visible");
-
-  document.getElementById("tryAgain").addEventListener("click", () => {
-    startNewGame();
-  });
+  document.getElementById("tryAgain").addEventListener("click", startNewGame);
 }
-
-// ===================================
-// EXTREME MODE
-// ===================================
-
 function minimax(state, isBotTurn, depth) {
   const result = getWinner(state);
-
   if (result === BOT) return 10 - depth;
   if (result === PLAYER) return depth - 10;
   if (result === "draw") return 0;
-
-  if (isBotTurn) {
-    let best = -Infinity;
-
-    for (let i = 0; i < 9; i++) {
-      if (!state[i]) {
-        state[i] = BOT;
-        best = Math.max(best, minimax(state, false, depth + 1));
-        state[i] = "";
-      }
-    }
-
-    return best;
-  }
-
-  let best = Infinity;
-
+  let best = isBotTurn ? -Infinity : Infinity;
   for (let i = 0; i < 9; i++) {
     if (!state[i]) {
-      state[i] = PLAYER;
-      best = Math.min(best, minimax(state, true, depth + 1));
+      state[i] = isBotTurn ? BOT : PLAYER;
+      const score = minimax(state, !isBotTurn, depth + 1);
+      best = isBotTurn ? Math.max(best, score) : Math.min(best, score);
       state[i] = "";
     }
   }
-
   return best;
 }
-
 function getBestBotMove() {
   const moves = [];
-
   for (let i = 0; i < 9; i++) {
     if (!boardState[i]) {
       boardState[i] = BOT;
-      const score = minimax(boardState, false, 0);
+      moves.push({ index: i, score: minimax(boardState, false, 0) });
       boardState[i] = "";
-      moves.push({ index: i, score });
     }
   }
-
   moves.sort((a, b) => b.score - a.score);
-
   if (Math.random() < 0.07 && moves.length > 1) {
-    const weakerMoves = moves.filter(move =>
-      move.score < moves[0].score
-    );
-
-    if (weakerMoves.length) {
-      return weakerMoves[
-        Math.floor(Math.random() * weakerMoves.length)
-      ].index;
-    }
+    const weaker = moves.filter(m => m.score < moves[0].score);
+    if (weaker.length) return weaker[Math.floor(Math.random() * weaker.length)].index;
   }
-
   return moves[0]?.index ?? -1;
 }
-
-// ===================================
-// EASY MODE
-// ===================================
-
 function getEasyBotMove() {
-  const available = boardState
-    .map((value, index) => value === "" ? index : -1)
-    .filter(index => index !== -1);
-
+  const available = boardState.map((v, i) => v === "" ? i : -1).filter(i => i !== -1);
   if (!available.length) return -1;
-
   if (Math.random() < 0.35) {
     for (const index of available) {
       boardState[index] = PLAYER;
       const result = getWinner(boardState);
       boardState[index] = "";
-
       if (result === PLAYER) return index;
     }
   }
-
   return available[Math.floor(Math.random() * available.length)];
 }
-
-// ===================================
-// BOT TURN
-// ===================================
-
 function botTurn() {
   if (gameOver) return;
-
   botThinking = true;
   renderBoard();
-
-  setTimeout(() => {
+  botTimer = setTimeout(() => {
     if (gameOver) return;
-
-    const move = failedAttempts < 2
-      ? getBestBotMove()
-      : getEasyBotMove();
-
+    const move = failedAttempts < 2 ? getBestBotMove() : getEasyBotMove();
     if (move !== -1) boardState[move] = BOT;
-
     botThinking = false;
     renderBoard();
-
     const result = getWinner(boardState);
     if (result) finishGame(result);
   }, 450);
 }
-
-// ===================================
-// PLAYER TURN
-// ===================================
-
 cells.forEach(cell => {
   cell.addEventListener("click", () => {
     const index = Number(cell.dataset.index);
-
     if (gameOver || botThinking || boardState[index]) return;
-
     boardState[index] = PLAYER;
     renderBoard();
-
     const result = getWinner(boardState);
-
-    if (result) {
-      finishGame(result);
-      return;
-    }
-
+    if (result) { finishGame(result); return; }
     botTurn();
   });
 });
-
 restartGame.addEventListener("click", startNewGame);
-
-// ===================================
-// START WEBSITE
-// ===================================
-
 show(0);
 </script>
-
 </body>
 </html>
