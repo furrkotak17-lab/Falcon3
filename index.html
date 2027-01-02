@@ -248,22 +248,21 @@ function celebrate() {
 no.addEventListener("pointerdown", e => {
   e.preventDefault();
   e.stopPropagation();
-  if (e.timeStamp - lastTap < 600) return;
   lastTap = e.timeStamp;
   if (taps >= 5) { celebrate(); return; }
   taps++;
   const page = no.closest(".page");
   const W = page.clientWidth, H = page.clientHeight;
   no.textContent = messages[taps - 1];
-  const progress = taps / 5;
+  const progress = Math.min(taps, 4) / 5;
   const yesWidth = 220 + (W - 220) * progress;
-  const yesHeight = taps < 5 ? 64 + (H - 264) * taps / 4 : H;
+  const yesHeight = 64 + (H - 264) * Math.min(taps, 4) / 4;
   Object.assign(yes.style, { width: yesWidth + "px", height: yesHeight + "px", top: "50%", fontSize: (1.2 + progress * 1.8) + "rem" });
   if (taps === 5) {
     Object.assign(yes.style, { position: "absolute", left: "0", top: "0", transform: "none", width: "100%", height: "100%", borderRadius: "0", zIndex: "5" });
-    Object.assign(no.style, { position: "absolute", transform: "none", zIndex: "10" });
-    no.style.left = Math.random() * Math.max(0, W - no.offsetWidth) + "px";
-    no.style.top = Math.random() * Math.max(0, H - no.offsetHeight) + "px";
+    Object.assign(no.style, { transition: "none", position: "absolute", transform: "none", zIndex: "10" });
+    no.style.left = Math.max(0, (W - no.offsetWidth) / 2) + "px";
+    no.style.top = H * 0.72 + "px";
     return;
   }
   const noW = no.offsetWidth, noH = no.offsetHeight;
@@ -273,7 +272,11 @@ no.addEventListener("pointerdown", e => {
   Object.assign(no.style, { transition: "none", transform: "none", left: x + "px", top: y + "px" });
 });
 yes.addEventListener("pointerdown", e => e.stopPropagation());
-yes.addEventListener("click", e => { e.stopPropagation(); celebrate(); });
+yes.addEventListener("click", e => {
+  e.stopPropagation();
+  if (e.timeStamp - lastTap < 700) return; // same tap that pressed No
+  celebrate();
+});
 
 const finalSurprise = document.getElementById("finalSurprise");
 const gamePage = document.getElementById("gamePage");
